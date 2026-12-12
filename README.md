@@ -1,24 +1,15 @@
-# BiteFlow – Project Documentation
+# BiteFlow
 
-BiteFlow is a multi-restaurant food delivery marketplace concept for India. This repository is being developed using a structured SDLC approach.
+BiteFlow is a learning project for building a multi-restaurant food delivery web app. The owner is the product decision-maker and solo developer. These notes explain the project without requiring a large document set.
 
-## Current phase
-**Phase 1 – Project Initiation & Business Discovery**
+## Start here
 
-## Documentation structure
-- `docs/01-project-initiation/` – Project charter, scope, and stakeholder analysis.
-- `docs/02-requirements/` – Business, functional, and non-functional requirements (to be created).
-- `docs/03-system-design/` – Architecture, database, API, and workflow design (to be created).
-- `docs/04-ui-ux/` – Wireframes and design decisions (to be created).
-- `docs/05-testing/` – Test strategy, test cases, and defect records (to be created).
-- `docs/06-deployment/` – Deployment and environment documentation (to be created).
-- `docs/07-project-management/` – Decision log, roadmap, and change history.
+1. [Project Overview](docs/project-overview.md) — goal, users, and scope.
+2. [MVP Features](docs/mvp-features.md) — what the first release should provide.
+3. [Deferred Features](docs/deferred-features.md) — what is outside the first release.
+4. [Technology Stack](docs/technology-stack.md) — stack choices and what remains undecided.
+5. [Product Requirements](docs/product-requirements.md) — product decisions and remaining details.
+6. [Project Tracker](docs/project-tracker.md) — current stage, risks, and next steps.
+7. [SDLC Lifecycle Guide](docs/SDLC%20Lifecycle%20Guide.md) — how a client project moves from idea to ongoing support.
 
-## Current baseline decisions
-See `docs/07-project-management/01-decision-log.md`.
-
-## Document conventions
-- Use Markdown as the editable source of truth.
-- Export approved or review-ready documents to PDF when a shareable snapshot is useful.
-- Increment document versions when material content changes.
-- Keep unresolved business questions visible; do not silently turn assumptions into requirements.
+Requirements and policies are proposals until the owner confirms them. The short `D` references identify decisions within these notes; they are not approval statuses. Keep project records in Markdown. PDFs are not part of this project.

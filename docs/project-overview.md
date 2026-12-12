@@ -1,0 +1,35 @@
+# BiteFlow Project Overview
+
+**Author:** Vedant Otari  
+**Version:** 0.2  
+**Last updated:** 12 December 2026  
+**Status:** Draft
+
+BiteFlow is a learning project for a multi-restaurant food delivery marketplace in India. It is a responsive web app for customers, restaurants, delivery partners, and administrators. The owner is the product decision-maker and solo developer; AI can assist with drafting and building.
+
+## Goal and scope
+
+Customers find a restaurant that serves their address, order and pay, and follow delivery. Restaurants manage menus and orders. Delivery partners handle assignments. Administrators manage marketplace activity.
+
+The MVP includes accounts and role access, restaurant applications and approval, menus and availability, discovery, cart and checkout, COD, restaurant order handling, delivery assignment and tracking, in-app notifications, and basic administration. Online payments, ratings, coupons, and advanced search are deferred.
+
+- Responsive web app; native apps are outside the first release.
+- Nationwide intent, with no single launch city. Actual service areas need a decision.
+- BiteFlow manages delivery partners and assignments.
+- Restaurants apply and need administrator approval before going live.
+- Online payment is deferred beyond the MVP. A payment provider may be chosen later.
+- Users register with either an email address or phone number and verify it with a one-time code. They can add the other contact method to their profile later.
+- Restaurants use weekly hours, can pause or close manually, provide a preparation estimate, and have a configurable order response window.
+- Serviceability uses a configurable distance radius around each restaurant.
+- Delivery partners apply through BiteFlow and need administrator approval.
+- Customers may cancel before restaurant acceptance. After acceptance, only operations may cancel. Prepaid orders are fully refunded when rejected, timed out, or cancelled before acceptance; other cases are handled individually if online payment is added later.
+- Restaurants pay commission and customers may pay fees; exact amounts remain open.
+- This project does not establish legal, tax, privacy, food-safety, or payment compliance for a real launch.
+
+## Where the project is
+
+Initiation drafts and a requirements proposal exist. The owner has selected the product direction recorded in [Product Requirements](product-requirements.md). Detailed values and technical choices remain open; requirements are not baselined. The owner plans to operate and maintain the product after release. See [Project Tracker](project-tracker.md) for next steps and [SDLC Lifecycle Guide](SDLC%20Lifecycle%20Guide.md) for the project flow.
+
+## Client project learning
+
+Even a solo project benefits from lightweight controls: agree what to build, record important decisions, review requirements before relying on them, and check the result against the agreed scope. The owner fills the sponsor, product owner, and developer roles.

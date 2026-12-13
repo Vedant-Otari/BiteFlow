@@ -1,8 +1,8 @@
 # Project Tracker
 
 **Author:** Vedant Otari  
-**Version:** 0.3  
-**Last updated:** 12 December 2026  
+**Version:** 0.5  
+**Last updated:** 13 December 2026  
 **Status:** Draft
 
 This is the short status and planning note. Keep important choices visible so behavior is not invented during coding.
@@ -18,19 +18,20 @@ This is the short status and planning note. Keep important choices visible so be
 | COD is the only MVP payment method; online payments are deferred |
 | Nationwide intent; no single launch city |
 | Owner is product decision-maker and solo developer; AI assists |
-| Restaurant commission and customer fees will be charged; rates are open |
-| Delivery offers go to one eligible partner at a time, with manual assignment fallback |
+| Charge 10% restaurant commission, ₹20 delivery fee, and ₹10 platform fee per customer order |
+| When an order is ready, offer it to one eligible partner at a time; each offer expires after 2 minutes, with manual assignment fallback |
 | Customer cancellation is allowed before restaurant acceptance; later cancellation is operations-only |
-| Restaurants use weekly hours, manual pause/close, prep estimates, and a configurable response window |
-| Delivery partners apply in BiteFlow and need administrator approval |
-| Serviceability uses a configurable radius around each restaurant |
+| Restaurants use weekly hours and manual pause/close; a 5-minute response timeout cancels an unanswered order and notifies the customer |
+| Delivery partners apply in BiteFlow; administrators approve complete profile/contact details |
+| Serviceability uses a configurable 5 km default radius and estimated road distance |
 | MVP defers ratings, coupons, and advanced search |
-| Registration uses either email or phone with a one-time code; the other contact can be added later |
+| Registration uses either email or phone with a one-time code (10-minute validity; 3 sends per 15 minutes); the other contact can be added later |
+| Account recovery is verified and handled by an administrator |
 | Users can request account and associated data deletion |
 | In-app notifications are included; maps provider is chosen during design |
 | Owner plans to operate and maintain the product after release |
 
-Full decision wording and unresolved details are in [Product Requirements](product-requirements.md#open-decisions). See [MVP Features](mvp-features.md), [Deferred Features](deferred-features.md), and [Technology Stack](technology-stack.md) for the scoped features and design-phase stack record.
+Full confirmed decisions and remaining open details are in [Product Requirements](product-requirements.md#confirmed-product-decisions). See [MVP Features](mvp-features.md), [Deferred Features](deferred-features.md), and [Technology Stack](technology-stack.md) for the scoped features and design-phase stack record.
 
 ## Risks and dependencies
 
@@ -56,6 +57,6 @@ Design and screen work can overlap. Build and checking happen together. Owner re
 
 ## Next steps
 
-1. Decide remaining values such as fee rates, assignment and restaurant response timeouts, delivery radius, and partner eligibility.
-2. Review account deletion and retention needs before designing data storage; choose technology, hosting, and a maps provider during design and record the stack in [Technology Stack](technology-stack.md).
-3. Sketch key screens and technical design, then build and check one complete journey at a time.
+1. Resolve the retention question during data design and before any real launch.
+2. During design, choose the technology, hosting, deployment, and map provider; see [Technology Stack](technology-stack.md).
+3. Plan monitoring, support, and maintenance before release, then build and check one complete journey at a time.

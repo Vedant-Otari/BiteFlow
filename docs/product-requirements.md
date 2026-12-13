@@ -1,8 +1,8 @@
 # Product Requirements
 
 **Author:** Vedant Otari  
-**Version:** 0.3  
-**Last updated:** 12 December 2026  
+**Version:** 0.5  
+**Last updated:** 13 December 2026  
 **Status:** Draft; owner review required.
 
 This brief records product decisions and unresolved details. See [MVP Features](mvp-features.md) for the first-release feature list and [Deferred Features](deferred-features.md) for items kept out of that release. Unsettled business behavior stays configurable or out of scope until the owner decides it.
@@ -18,27 +18,46 @@ This brief records product decisions and unresolved details. See [MVP Features](
 
 The MVP covers role access, customer addresses, restaurant approval and menus, discovery, cart and checkout with COD, order processing, delivery assignment and status updates, in-app notifications, and basic administration. Online payments, ratings, coupons, and advanced search are deferred. Build features in small end-to-end slices.
 
-## Open decisions
+## Confirmed product decisions
 
-Simple `D` references help identify a question in discussion. They do not mean a decision has been approved.
+These choices were made by the owner on 12 December 2026. The `D` references are short labels for discussion, not document IDs.
 
-| Ref | Owner's decision | Remaining detail |
+| Ref | Decision |
 |---|---|---|
-| D1 | Charge restaurant commission and customer fees. | Rates and fee types are open. |
-| D2 | Offer each order to eligible delivery partners one at a time; operations can assign manually as fallback. | Offer timeout, eligibility details, and partner capacity are open. |
-| D3 | Customers may cancel before restaurant acceptance; afterward only operations can cancel. Fully refund prepaid orders if rejected, timed out, or cancelled before acceptance; handle other cases individually. | Applies if online payments are added. Exception handling detail is open. |
-| D4 | Use weekly restaurant hours, manual pause/close, preparation estimates, and a configurable order response window. | Timeout value and estimate rules are open. |
-| D5 | Partners apply in BiteFlow and administrators approve them. | Eligibility and verification criteria are open. |
-| D6 | Use a configurable distance radius around each restaurant. | Radius value and distance calculation method are open. |
-| D7 | Confirm the MVP described above; defer ratings, coupons, and advanced search. | No further scope decision identified. |
-| D8 | Register with either email or phone, verify with a one-time code, and allow the other contact method to be added later in the profile. | Profile verification and recovery details are open. |
-| D9 | MVP uses COD only; defer online payments. | Provider and online payment/refund workflow are deferred. |
-| D10 | Provide a way for users to request account and associated data deletion. | Retention periods and records that must be retained need review before a real launch. |
-| D11 | Defer technology, hosting, and deployment choices. | Decide during design. |
-| D12 | Use in-app notifications; choose a map provider during design. | Map provider is open. |
-| D13 | Include post-release operations and maintenance; the owner operates the product. | Monitoring, support, and maintenance routine can be planned before release. |
+| D1 | Charge 10% restaurant commission on the order subtotal, a fixed ₹20 delivery fee, and a ₹10 platform fee per customer order. |
+| D2 | When an order is marked ready, offer it to eligible delivery partners one at a time. Each partner has 2 minutes to accept; then offer it to the next eligible partner. Operations can assign manually as fallback. An eligible partner is approved, active, available, within the restaurant's radius, and has no other active delivery. |
+| D3 | Customers may cancel before restaurant acceptance; afterward only operations can cancel. Fully refund prepaid orders if rejected, timed out, or cancelled before acceptance; handle other cases individually if online payments are added. |
+| D4 | Use weekly restaurant hours and manual pause/close. Show the restaurant's preparation estimate to the customer. The restaurant has 5 minutes to accept or reject; if it does not respond, cancel the order and notify the customer. |
+| D5 | Partners apply in BiteFlow. An administrator approves an application when its profile and contact details are complete. |
+| D6 | Use a configurable distance radius, defaulting to 5 km per restaurant. Measure estimated road distance using a maps provider. |
+| D7 | Confirm the MVP listed in this document; defer ratings, coupons, and advanced search. |
+| D8 | Register with either email or phone and verify with a one-time code. Codes expire after 10 minutes; allow up to 3 codes per email or phone in 15 minutes. The other contact method can be added later. If a user loses access, an administrator verifies the request and updates the account. |
+| D9 | MVP uses COD only; online payments are deferred. |
+| D10 | Provide a way for users to request account and associated data deletion. |
+| D11 | Defer technology, hosting, and deployment selection to the design phase. |
+| D12 | Use in-app notifications; choose a map provider during design. |
+| D13 | Include post-release operations and maintenance; the owner operates the product. |
 
-The owner selected these directions in this conversation on 12 December 2026. The remaining details above are still open and must not be guessed during implementation.
+## Unanswered decision
+
+This is the question that was still unanswered when the owner asked to stop the decision review.
+
+| Related decision | Detail still open | When to resolve |
+|---|---|---|
+| D10 | Retention period and which order/audit records must remain after an account-deletion request | During data design and before any real launch |
+
+The retention period has not been selected. Any real launch needs a separate review of records that must be retained.
+
+## Deferred to a later phase
+
+These are intentional deferrals, not unanswered MVP decisions.
+
+| Item | Planned timing |
+|---|---|
+| Technology, hosting, and deployment selection (D11) | System design; track options in [Technology Stack](technology-stack.md). |
+| Maps provider (D12) | System design. |
+| Monitoring, support, and maintenance routine (D13) | Plan before release; the owner will operate the product. |
+| Online payment provider and workflow (D9) | After the COD-only MVP, if online payments are brought into scope. |
 
 ## Quality and acceptance
 

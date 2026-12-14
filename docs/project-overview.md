@@ -29,7 +29,7 @@ The MVP includes accounts and role access, restaurant applications and approval,
 
 ## Where the project is
 
-Initiation drafts and a requirements proposal exist. The owner has selected the product direction recorded in [Product Requirements](product-requirements.md). Detailed values and technical choices remain open; requirements are not baselined. The owner plans to operate and maintain the product after release. See [Project Tracker](project-tracker.md) for next steps and [SDLC Lifecycle Guide](SDLC%20Lifecycle%20Guide.md) for the project flow.
+Initiation and requirements drafts exist. The owner has selected the product direction. Detailed values and technical choices remain open; requirements are not baselined. The owner plans to operate and maintain the product after release. See [Project Tracker](project-tracker.md) for next steps and [SDLC Lifecycle Guide](SDLC%20Lifecycle%20Guide.md) for the project flow.
 
 ## Client project learning
 

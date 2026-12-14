@@ -5,7 +5,7 @@
 **Last updated:** 14 December 2026  
 **Status:** Published
 
-This document lists the features planned for BiteFlow's first usable release. The product owner has confirmed this scope; the detailed rules and values remain subject to the open items in [Product Requirements](product-requirements.md).
+This document lists the features planned for BiteFlow's first usable release. The product owner has confirmed this scope; detailed rules and values remain subject to the open items in [Project Tracker](project-tracker.md).
 
 ## Customer
 

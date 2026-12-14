@@ -31,7 +31,7 @@ This is the short status and planning note. Keep important choices visible so be
 | In-app notifications are included; maps provider is chosen during design |
 | Owner plans to operate and maintain the product after release |
 
-Full confirmed decisions and remaining open details are in [Product Requirements](product-requirements.md#confirmed-product-decisions). See [MVP Features](mvp-features.md), [Deferred Features](deferred-features.md), and [Technology Stack](technology-stack.md) for the scoped features and design-phase stack record.
+See [MVP Features](mvp-features.md), [Deferred Features](deferred-features.md), and [Technology Stack](technology-stack.md) for the scoped features and design-phase stack record.
 
 ## Risks and dependencies
 

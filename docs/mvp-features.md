@@ -1,9 +1,9 @@
 # MVP Features
 
 **Author:** Vedant Otari  
-**Version:** 0.2  
-**Last updated:** 13 December 2026  
-**Status:** Draft
+**Version:** 1.0  
+**Last updated:** 14 December 2026  
+**Status:** Published
 
 This document lists the features planned for BiteFlow's first usable release. The product owner has confirmed this scope; the detailed rules and values remain subject to the open items in [Product Requirements](product-requirements.md).
 
@@ -11,13 +11,12 @@ This document lists the features planned for BiteFlow's first usable release. Th
 
 - Register and sign in with either email or phone using a one-time code. Codes expire after 10 minutes; up to 3 can be sent per email or phone in 15 minutes. Add the other contact method later. Account recovery is handled by an administrator after verification.
 - Manage profile and delivery addresses.
-- Request account and associated data deletion; retention exceptions and timeframes need further review.
+- Request account and associated data deletion.
 - Browse approved, available restaurants that serve the selected address.
 - View restaurant details and menus; add items to a cart and check out.
 - Pay by Cash on Delivery (COD).
 - View order status and receive in-app notifications.
 - Request cancellation before the restaurant accepts the order.
-- Request account and associated data deletion; retention exceptions and timeframes need further review.
 
 ## Restaurant
 

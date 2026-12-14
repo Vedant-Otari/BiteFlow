@@ -1,9 +1,9 @@
 # Deferred Features
 
 **Author:** Vedant Otari  
-**Version:** 0.2  
-**Last updated:** 13 December 2026  
-**Status:** Draft
+**Version:** 1.0  
+**Last updated:** 14 December 2026  
+**Status:** Published
 
 These items are outside the confirmed MVP. They may be reconsidered later; none has a committed release date.
 

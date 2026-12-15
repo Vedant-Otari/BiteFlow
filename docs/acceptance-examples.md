@@ -1,11 +1,11 @@
 # Acceptance Examples
 
 **Author:** Vedant Otari  
-**Version:** 0.2  
+**Version:** 1.0  
 **Last updated:** 15 December 2026  
-**Status:** Updated for owner review
+**Status:** Published — owner-approved Requirements baseline
 
-Acceptance examples turn the confirmed MVP rules into cases that can be checked. The owner reviews them to close the requirements gate. During build, a slice is done when its examples pass. They cover confirmed rules (D#). Remaining gaps point only to design-stage questions (Q#) in the [Project Tracker](project-tracker.md). All data is fake.
+Acceptance examples turn the confirmed MVP rules into cases that can be checked. The owner approved examples A1–A28 on 15 December 2026 as part of the Requirements baseline. During build, a slice is done when its examples pass. They cover confirmed rules (D#). Remaining gaps point only to design-stage questions (Q#) in the [Project Tracker](project-tracker.md). All data is fake.
 
 ## Sign-in
 

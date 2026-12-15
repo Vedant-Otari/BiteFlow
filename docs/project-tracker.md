@@ -36,9 +36,9 @@ This is the short status and planning note. Keep important choices visible so be
 | D17 | Users can request account and associated data deletion |
 | D18 | In-app notifications are included; maps provider is chosen during design |
 | D19 | Owner plans to operate and maintain the product after release |
-| D20 | COD partner collects the full customer amount, retains the fixed ₹20 delivery fee as delivery compensation, and remits the remaining cash to BiteFlow. BiteFlow records the 10% restaurant commission and ₹10 platform fee as ₹40 revenue, and records the remaining ₹270 as payable to the restaurant for a ₹300 food subtotal. Restaurant payouts are settled weekly after reconciliation. |
+| D20 | COD partner collects the full customer amount, retains the fixed ₹20 delivery fee as delivery compensation, and remits the remaining cash to BiteFlow. BiteFlow records the 10% restaurant commission and ₹10 platform fee as ₹40 revenue, and records the remaining ₹270 as payable to the restaurant for a ₹300 food subtotal. Restaurant payout cadence is recorded separately in D21. |
 
-| D21 | BiteFlow settles accumulated restaurant payables weekly, after reconciliation. |\n\nSee [MVP Features](mvp-features.md), [Deferred Features](deferred-features.md), and [Technology Stack](technology-stack.md) for the scoped features and design-phase stack record. Record new answers as D21 onward.
+| D21 | BiteFlow settles accumulated restaurant payables weekly, after reconciliation. |\n\nSee [MVP Features](mvp-features.md), [Deferred Features](deferred-features.md), and [Technology Stack](technology-stack.md) for the scoped features and design-phase stack record. Record new answers as D22 onward.
 
 ## Open questions
 

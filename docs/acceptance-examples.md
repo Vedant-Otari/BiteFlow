@@ -55,4 +55,14 @@ Acceptance examples turn the confirmed MVP rules into cases that can be checked.
 | A22 | An administrator approves a restaurant application | — | The restaurant can go live (D4) |
 | A23 | A user requests account deletion | — | The request is recorded for processing (D17; retention policy is a design question Q9) |
 
-Cart and checkout examples (D26): one cart cannot contain products from multiple restaurants; no minimum subtotal is enforced; unavailable items block checkout until removed or replaced; and checkout displays any price changes before order placement. Browser push delivery is permission-dependent; in-app notifications remain available (D24). Each example should map to at least one automated test once code exists.
+## Cart, checkout and notifications
+
+| # | Given | When | Then |
+|---|---|---|---|
+| A24 | A customer has items from Restaurant A in the cart | They try to add an item from Restaurant B | The cart does not mix restaurants; the customer must clear or complete the existing cart first (D26) |
+| A25 | A customer has a cart below any suggested order threshold | They check out | Checkout is not blocked by a minimum order value (D26) |
+| A26 | A cart contains an item that is now unavailable | The customer checks out | Checkout is blocked until the customer removes or replaces the unavailable item (D26) |
+| A27 | An item's price changed after it was added to the cart | The customer checks out | The updated total is shown and must be confirmed before the order is placed (D26) |
+| A28 | A restaurant or delivery partner has granted browser notification permission | A new order or delivery offer arrives while the dashboard is closed | A browser push notification is sent; in-app notification remains available if push is unavailable or permission is denied. Sound alerts play while the dashboard is open (D24) |
+
+Each example should map to at least one automated test once code exists.

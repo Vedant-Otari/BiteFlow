@@ -21,7 +21,7 @@ The MVP includes accounts and role access, restaurant applications and approval,
 - Users register with either an email address or phone number and verify it with a one-time code. They can add the other contact method to their profile later.
 - Restaurants use weekly hours, can pause or close manually, provide a preparation estimate, and have a configurable order response window.
 - Delivery partners apply through BiteFlow and need administrator approval.
-- Restaurant serviceability uses estimated road distance and a configurable radius with a 5 km default.
+- Menu prices are treated as tax-inclusive for MVP display, with no separate tax line; this is not a tax-compliance determination.
 - Customers can cancel immediately before restaurant acceptance; the customer and restaurant are notified. After acceptance, only operations may cancel. The refund direction for a later online-payment release is noted in [Deferred Features](deferred-features.md).
 - This project does not establish legal, tax, privacy, food-safety, or payment compliance for a real launch.
 

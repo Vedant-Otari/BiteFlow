@@ -54,7 +54,7 @@ Record important product and technical decisions in the project documentation. W
 
 ## Current project status
 
-<badge color="success">Initiation complete</badge> <badge color="success">Requirements complete</badge>
+**Completed:** Initiation and Requirements
 
 As of 15 December 2026:
 

@@ -2,7 +2,7 @@
 
 BiteFlow is a learning project for building a multi-restaurant food delivery web app. The owner is the product decision-maker and solo developer. These notes explain the project without requiring a large document set.
 
-**Current stage:** Requirements, gate open. No code yet. See the [Project Tracker](docs/project-tracker.md) for open questions.
+**Current stage:** Initiation complete; Requirements review pending. All blocking MVP decisions are recorded. No application code yet. See the [Project Tracker](docs/project-tracker.md) for design-stage questions and the remaining Requirements approval step. See the [Project Tracker](docs/project-tracker.md) for open questions.
 
 ## Start here
 
@@ -22,4 +22,4 @@ BiteFlow is a learning project for building a multi-restaurant food delivery web
 11. [Security Overview](docs/security/biteflow-security-overview.md) — security controls and verification checklist.
 12. [Project Mind Map](docs/architecture/biteflow-project-mindmap.md) — product, architecture and data-flow diagrams.
 
-Requirements and policies are proposals until the owner confirms them. Keep project records in Markdown. PDFs are not part of this project.
+The project overview is approved. MVP rules are owner-confirmed; the Requirements gate closes after acceptance-example review. Keep project records in Markdown. PDFs are not part of this project.

@@ -1,11 +1,11 @@
 # Acceptance Examples
 
 **Author:** Vedant Otari  
-**Version:** 0.1  
+**Version:** 0.2  
 **Last updated:** 15 December 2026  
-**Status:** Draft, for owner review
+**Status:** Updated for owner review
 
-Acceptance examples turn the confirmed MVP rules into cases that can be checked. The owner reviews them to close the requirements gate. During build, a slice is done when its examples pass. They cover decided rules only (D#). Gaps point to open questions (Q#) in the [Project Tracker](project-tracker.md). All data is fake.
+Acceptance examples turn the confirmed MVP rules into cases that can be checked. The owner reviews them to close the requirements gate. During build, a slice is done when its examples pass. They cover confirmed rules (D#). Remaining gaps point only to design-stage questions (Q#) in the [Project Tracker](project-tracker.md). All data is fake.
 
 ## Sign-in
 
@@ -19,7 +19,7 @@ Acceptance examples turn the confirmed MVP rules into cases that can be checked.
 
 | # | Given | When | Then |
 |---|---|---|---|
-| A4 | Restaurant "Test Dhaba" is approved, open, and uses the 5 km default radius | A customer selects an address 4 km away by road | The restaurant is shown (D13; distance method: Q8) |
+| A4 | Restaurant "Test Dhaba" is approved, open, and uses the 5 km default radius | A customer selects an address 4 km away by road | The restaurant is shown (D13; routing design: Q8) |
 | A5 | The same restaurant | The customer's address is 6 km away by road | The restaurant is not shown |
 | A6 | The restaurant is paused or outside its weekly hours | A customer browses | It is not available for ordering (D11) |
 | A7 | A restaurant application is still pending | A customer browses | The restaurant is not shown (D4) |
@@ -28,22 +28,22 @@ Acceptance examples turn the confirmed MVP rules into cases that can be checked.
 
 | # | Given | When | Then |
 |---|---|---|---|
-| A8 | A cart subtotal of ₹300 | The customer checks out | The customer pays ₹330 by COD (₹300 + ₹20 delivery + ₹10 platform) and a ₹30 commission is recorded for the restaurant (D5, D8; taxes: Q6) |
+| A8 | A cart subtotal of ₹300 with tax-inclusive menu prices | The customer checks out | The customer pays ₹330 by COD (₹300 + ₹20 delivery + ₹10 platform); no separate tax line is shown and ₹30 commission is recorded for the restaurant (D5, D8, D27) |
 | A9 | The customer taps "Place order" twice or the request is retried | The second request arrives | Only one order exists |
 | A10 | The restaurant has not responded | 5 minutes pass after the order is placed | The order is cancelled and the customer gets an in-app notification (D11) |
 | A11 | The restaurant rejects the order | — | The customer sees the rejected status and an in-app notification |
-| A12 | The restaurant has not accepted yet | The customer cancels | Cancellation is allowed (D10; immediate or reviewed: Q7) |
+| A12 | The restaurant has not accepted yet | The customer cancels | The order is cancelled immediately and both customer and restaurant are notified (D28) |
 | A13 | The restaurant has accepted | The customer tries to cancel | It is refused; only operations can cancel (D10) |
 
 ## Delivery
 
 | # | Given | When | Then |
 |---|---|---|---|
-| A14 | An order is marked ready and two eligible partners are available | The offer is made | Only one partner receives it, and it expires after 2 minutes (D9; eligibility: Q4) |
-| A15 | That partner declines or the offer expires | — | The order is offered to the next eligible partner (D9) |
-| A16 | No partner accepts | Offers run out | The order is flagged for manual assignment by an administrator (D9; trigger: Q4) |
+| A14 | An order is marked ready and at least one eligible partner is available | The offer is made | Only the nearest eligible partner receives the offer; it expires after 2 minutes. Partners must be approved, online, available, and within the order's serviceable area (D25) |
+| A15 | A partner declines or the offer expires | — | The order is offered to the next nearest eligible partner, without offering to the same partner twice for this order (D25) |
+| A16 | Five offers expire or are declined, or all available eligible partners have been tried | No partner accepts | The order enters manual assignment and an administrator is notified (D25) |
 | A17 | A partner's offer expired | They tap "Accept" late | The acceptance is refused and the order is not assigned to them |
-| A18 | A partner has accepted | They confirm pickup, then delivery | The customer sees each status, ending with "Delivered" |
+| A18 | A partner has accepted | They confirm pickup, then delivery | The customer sees each status milestone, ending with "Delivered"; no live location map is shown (D23) |
 
 ## Access and administration
 
@@ -53,6 +53,6 @@ Acceptance examples turn the confirmed MVP rules into cases that can be checked.
 | A20 | A restaurant user is signed in | They try to edit another restaurant's menu | Access is denied |
 | A21 | A delivery partner's application is pending | Orders become ready nearby | The partner receives no offers (D12) |
 | A22 | An administrator approves a restaurant application | — | The restaurant can go live (D4) |
-| A23 | A user requests account deletion | — | The request is recorded for processing (D17; what is kept: Q9) |
+| A23 | A user requests account deletion | — | The request is recorded for processing (D17; retention policy is a design question Q9) |
 
-Add or change examples when a Q# is answered. Each example should map to at least one automated test once code exists.
+Cart and checkout examples (D26): one cart cannot contain products from multiple restaurants; no minimum subtotal is enforced; unavailable items block checkout until removed or replaced; and checkout displays any price changes before order placement. Browser push delivery is permission-dependent; in-app notifications remain available (D24). Each example should map to at least one automated test once code exists.

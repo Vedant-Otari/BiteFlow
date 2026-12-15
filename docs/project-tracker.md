@@ -1,15 +1,15 @@
 # Project Tracker
 
 **Author:** Vedant Otari  
-**Version:** 0.8  
+**Version:** 0.9  
 **Last updated:** 15 December 2026  
-**Status:** Draft
+**Status:** Draft — owner decisions recorded; acceptance review pending
 
 This is the short status and planning note. Keep important choices visible so behavior is not invented during coding.
 
 ## Current stage
 
-**Requirements, gate open.** The owner has confirmed the MVP scope and key values (D1–D21). Q1's COD collection, allocation, and weekly restaurant payout cadence are decided. The gate closes when the remaining blocking questions (Q2–Q7) are answered and the owner accepts the [Acceptance Examples](acceptance-examples.md). No application code exists yet.
+**Initiation complete; Requirements review pending.** The owner approved the project overview (D22) and confirmed the remaining MVP rules (D23–D28). All blocking requirements questions Q1–Q7 are answered. Requirements can be baselined after the owner reviews and approves the updated [Acceptance Examples](acceptance-examples.md). No application code exists yet.
 
 **Work started before the gate:** the technology stack and the engineering reference docs (security, interview prep, mind map, learning roadmap, AI guide) were drafted before requirements were agreed. The benefit is earlier learning and design thinking. The cost is that they repeat business rules and may need rework once the open questions are answered. Treat them as proposals until the design stage.
 
@@ -38,8 +38,15 @@ This is the short status and planning note. Keep important choices visible so be
 | D19 | Owner plans to operate and maintain the product after release |
 | D20 | COD partner collects the full customer amount, retains the fixed ₹20 delivery fee as delivery compensation, and remits the remaining cash to BiteFlow. BiteFlow records the 10% restaurant commission and ₹10 platform fee as ₹40 revenue, and records the remaining ₹270 as payable to the restaurant for a ₹300 food subtotal. |
 | D21 | BiteFlow settles accumulated restaurant payables weekly, after reconciliation. |
+| D22 | Owner approved the current project overview as the Initiation baseline. |
+| D23 | Customer delivery tracking is status-only; live partner map tracking is deferred. |
+| D24 | Restaurants and delivery partners receive browser push notifications, with sound alerts while their dashboards are open. |
+| D25 | Dispatch offers go sequentially to up to 5 unique approved, online, available partners serving the order area, nearest first by estimated road distance. Each offer expires after 2 minutes. If fewer than 5 eligible partners exist, all are tried. If none accepts after the eligible pool is exhausted or 5 offers expire/are declined, the order enters manual admin assignment and the admin is notified. |
+| D26 | A cart contains items from one restaurant only; there is no minimum order value. If an item is unavailable, checkout is blocked until the customer removes or replaces it. Prices are revalidated at checkout and any changed total is shown before order placement. |
+| D27 | Menu prices are treated as tax-inclusive for the MVP; no separate tax calculation or line is shown. This is a product-scope assumption, not a tax-compliance determination. |
+| D28 | Customer cancellation before restaurant acceptance is immediate; the restaurant and customer are notified. After acceptance, only operations may cancel. |
 
-See [MVP Features](mvp-features.md), [Deferred Features](deferred-features.md), and [Technology Stack](technology-stack.md) for the scoped features and design-phase stack record. Record new answers as D22 onward.
+See [MVP Features](mvp-features.md), [Deferred Features](deferred-features.md), and [Technology Stack](technology-stack.md) for the scoped features and design-phase stack record. Record new answers as D29 onward.
 
 ## Open questions
 
@@ -49,12 +56,6 @@ These are questions only, not proposed answers. "Manual" or "out of scope for th
 
 | # | Question | Why it matters |
 |---|---|---|
-| Q2 | Tracking: status-only updates, or live partner location on a map? | Live location needs browser geolocation while the partner's page is open, maps cost, and more privacy care. |
-| Q3 | How does a restaurant or partner notice a new order or offer when the dashboard is not open? (Options to compare: sound alert on an open dashboard, browser push, SMS.) | With in-app notifications only, the 5-minute and 2-minute windows (D9, D11) could auto-cancel many orders. |
-| Q4 | Which partners are eligible for an offer, and after how many expired or declined offers (or minutes) does manual assignment start? Who is alerted? | Defines the dispatch loop and admin workload. |
-| Q5 | Cart rules: one restaurant per cart? Minimum order value? What happens if an item becomes unavailable after ordering? | Checkout validation and restaurant flows. |
-| Q6 | Are menu prices tax-inclusive, or are tax lines out of scope for this learning MVP? | Bill calculation and display. Not a compliance decision. |
-| Q7 | Is customer cancellation before acceptance immediate, or a request that operations reviews? (MVP Features says "request"; the overview says "may cancel".) | Changes the order state machine. |
 
 **Needed during design:**
 
@@ -94,8 +95,7 @@ Design and screen work can overlap. Build and checking happen together. Owner re
 
 ## Next steps
 
-1. Answer Q2–Q7; record answers as new D# rows.
-2. Review and correct the [Acceptance Examples](acceptance-examples.md), then close the requirements gate here with a date.
-3. Design, kept short: order state machine, data model, authorization matrix, and brief decision notes for the stack. Answer Q8–Q13 here.
-4. Set up the repository and CI, then build a walking skeleton: a customer places a COD order, the restaurant accepts, an admin assigns a partner manually, and the partner delivers.
-5. Add automated offers, timeouts, notifications, and the remaining journeys one slice at a time. Plan monitoring, support, and backups before release.
+1. Owner reviews and approves the updated [Acceptance Examples](acceptance-examples.md); then close the Requirements gate with a date.
+2. During Design, answer Q8–Q13 and produce the order state machine, data model, authorization matrix, and concise architecture decision records.
+3. Set up the repository and CI, then build a walking skeleton: a customer places a COD order, the restaurant accepts, an admin assigns a partner, and the partner delivers.
+4. Add automated dispatch, timeouts, push notifications, and remaining journeys incrementally. Plan monitoring, support, and backups before release.

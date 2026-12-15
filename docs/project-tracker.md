@@ -1,15 +1,15 @@
 # Project Tracker
 
 **Author:** Vedant Otari  
-**Version:** 0.9  
+**Version:** 1.0  
 **Last updated:** 15 December 2026  
-**Status:** Draft — owner decisions recorded; acceptance review pending
+**Status:** Published — Initiation and Requirements baselined
 
 This is the short status and planning note. Keep important choices visible so behavior is not invented during coding.
 
 ## Current stage
 
-**Initiation complete; Requirements review pending.** The owner approved the project overview (D22) and confirmed the remaining MVP rules (D23–D28). All blocking requirements questions Q1–Q7 are answered. Requirements can be baselined after the owner reviews and approves the updated [Acceptance Examples](acceptance-examples.md). No application code exists yet.
+**Initiation and Requirements complete.** Initiation was approved through the project overview baseline (D22). Requirements decisions Q1–Q7 and acceptance examples A1–A28 were approved by the owner on 15 December 2026. The Requirements baseline is published. The project is ready to enter Design; no application code exists yet.
 
 **Work started before the gate:** the technology stack and the engineering reference docs (security, interview prep, mind map, learning roadmap, AI guide) were drafted before requirements were agreed. The benefit is earlier learning and design thinking. The cost is that they repeat business rules and may need rework once the open questions are answered. Treat them as proposals until the design stage.
 
@@ -85,18 +85,18 @@ These are questions only, not proposed answers. "Manual" or "out of scope for th
 | Stage | Purpose | Exit check |
 |---|---|---|
 | Initiate | Agree the problem, users, goal, and boundaries | Owner reviews the overview |
-| Requirements | Agree MVP behavior and key rules | Owner answers Q1–Q7 and accepts the acceptance examples |
+| Requirements | Agree MVP behavior and key rules | **Complete — owner approved Q1–Q7 decisions and acceptance examples A1–A28 on 15 December 2026.** |
 | Design | Choose architecture, data, APIs, security, and integrations | Design is clear enough to build |
 | UI/UX | Sketch the main screens and user journeys | Main flows are reviewed |
 | Build and check | Implement small end-to-end slices | Each slice meets acceptance examples |
 | Release | Deploy and check the release | Owner confirms readiness |
 | Ongoing | Fix issues and improve the product | Prioritize and repeat the cycle |
 
-Design and screen work can overlap. Build and checking happen together. Owner review is the phase gate; the evidence can stay lightweight for a solo project. Record each gate decision here with a date.
+**Phase-gate record:** Initiation — approved (15 December 2026, D22). Requirements — approved and baselined (15 December 2026; Q1–Q7 answered; acceptance examples A1–A28 approved).\n\nDesign and screen work can overlap. Build and checking happen together. Owner review is the phase gate; the evidence can stay lightweight for a solo project. Record each gate decision here with a date.
 
 ## Next steps
 
-1. Owner reviews and approves the updated [Acceptance Examples](acceptance-examples.md); then close the Requirements gate with a date.
-2. During Design, answer Q8–Q13 and produce the order state machine, data model, authorization matrix, and concise architecture decision records.
-3. Set up the repository and CI, then build a walking skeleton: a customer places a COD order, the restaurant accepts, an admin assigns a partner, and the partner delivers.
+1. Begin Design: resolve Q8–Q13 as design decisions and produce the order state machine, data model/ERD, authorization matrix, API contracts, and concise architecture decision records.
+2. Finalize UI/UX wireframes for the customer, restaurant, delivery-partner, and admin journeys.
+3. Set up the development environment and CI, then build a walking skeleton: customer places a COD order, restaurant accepts, admin assigns a partner, and partner delivers.
 4. Add automated dispatch, timeouts, push notifications, and remaining journeys incrementally. Plan monitoring, support, and backups before release.

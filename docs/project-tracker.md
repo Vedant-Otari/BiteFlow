@@ -1,7 +1,7 @@
 # Project Tracker
 
 **Author:** Vedant Otari  
-**Version:** 0.7  
+**Version:** 0.8  
 **Last updated:** 15 December 2026  
 **Status:** Draft
 
@@ -9,7 +9,7 @@ This is the short status and planning note. Keep important choices visible so be
 
 ## Current stage
 
-**Requirements, gate open.** The owner has confirmed the MVP scope and key values (D1–D20). Q1's COD collection and allocation model is decided; the restaurant payout cadence still needs confirmation. The gate closes when the remaining blocking questions (Q1 payout cadence, Q2–Q7) are answered and the owner accepts the [Acceptance Examples](acceptance-examples.md). No application code exists yet.
+**Requirements, gate open.** The owner has confirmed the MVP scope and key values (D1–D21). Q1's COD collection, allocation, and weekly restaurant payout cadence are decided. The gate closes when the remaining blocking questions (Q2–Q7) are answered and the owner accepts the [Acceptance Examples](acceptance-examples.md). No application code exists yet.
 
 **Work started before the gate:** the technology stack and the engineering reference docs (security, interview prep, mind map, learning roadmap, AI guide) were drafted before requirements were agreed. The benefit is earlier learning and design thinking. The cost is that they repeat business rules and may need rework once the open questions are answered. Treat them as proposals until the design stage.
 
@@ -36,9 +36,9 @@ This is the short status and planning note. Keep important choices visible so be
 | D17 | Users can request account and associated data deletion |
 | D18 | In-app notifications are included; maps provider is chosen during design |
 | D19 | Owner plans to operate and maintain the product after release |
-| D20 | COD partner collects the full customer amount, retains the fixed ₹20 delivery fee as delivery compensation, and remits the remaining cash to BiteFlow. BiteFlow records the 10% restaurant commission and ₹10 platform fee as ₹40 revenue, and records the remaining ₹270 as payable to the restaurant for a ₹300 food subtotal. Restaurant payout cadence is still open (Q1). |
+| D20 | COD partner collects the full customer amount, retains the fixed ₹20 delivery fee as delivery compensation, and remits the remaining cash to BiteFlow. BiteFlow records the 10% restaurant commission and ₹10 platform fee as ₹40 revenue, and records the remaining ₹270 as payable to the restaurant for a ₹300 food subtotal. Restaurant payouts are settled weekly after reconciliation. |
 
-See [MVP Features](mvp-features.md), [Deferred Features](deferred-features.md), and [Technology Stack](technology-stack.md) for the scoped features and design-phase stack record. Record new answers as D21 onward.
+| D21 | BiteFlow settles accumulated restaurant payables weekly, after reconciliation. |\n\nSee [MVP Features](mvp-features.md), [Deferred Features](deferred-features.md), and [Technology Stack](technology-stack.md) for the scoped features and design-phase stack record. Record new answers as D21 onward.
 
 ## Open questions
 
@@ -94,7 +94,7 @@ Design and screen work can overlap. Build and checking happen together. Owner re
 
 ## Next steps
 
-1. Finish Q1 payout cadence and answer Q2–Q7; record answers as new D# rows.
+1. Answer Q2–Q7; record answers as new D# rows.
 2. Review and correct the [Acceptance Examples](acceptance-examples.md), then close the requirements gate here with a date.
 3. Design, kept short: order state machine, data model, authorization matrix, and brief decision notes for the stack. Answer Q8–Q13 here.
 4. Set up the repository and CI, then build a walking skeleton: a customer places a COD order, the restaurant accepts, an admin assigns a partner manually, and the partner delivers.

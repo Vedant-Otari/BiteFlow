@@ -1,7 +1,7 @@
 # BiteFlow Project Overview
 
 **Author:** Vedant Otari  
-**Version:** 0.5  
+**Version:** 0.6  
 **Last updated:** 15 December 2026  
 **Status:** Approved baseline
 
@@ -27,7 +27,7 @@ The MVP includes accounts and role access, restaurant applications and approval,
 
 ## Where the project is
 
-Initiation is complete and the project overview is approved as its baseline. The owner has confirmed the blocking MVP requirements; the Requirements gate remains open only for final review and approval of the updated acceptance examples. Design-stage questions remain in the Project Tracker. A technology stack is proposed, and no application code exists yet. The owner plans to operate and maintain the product after release. See [Project Tracker](project-tracker.md) for next steps and [SDLC Lifecycle Guide](SDLC%20Lifecycle%20Guide.md) for the project flow.
+Initiation and Requirements are complete and owner-approved as of 15 December 2026. The project overview, MVP scope, and acceptance examples form the published baseline. Design-stage questions remain in the Project Tracker. A technology stack is proposed, and no application code exists yet. The owner plans to operate and maintain the product after release. See [Project Tracker](project-tracker.md) for next steps and [SDLC Lifecycle Guide](SDLC%20Lifecycle%20Guide.md) for the project flow.
 
 ## Client project learning
 

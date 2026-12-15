@@ -2,7 +2,7 @@
 
 BiteFlow is a learning project for building a multi-restaurant food delivery web app. The owner is the product decision-maker and solo developer. These notes explain the project without requiring a large document set.
 
-**Current stage:** Initiation complete; Requirements review pending. All blocking MVP decisions are recorded. No application code yet. See the [Project Tracker](docs/project-tracker.md) for design-stage questions and the remaining Requirements approval step. See the [Project Tracker](docs/project-tracker.md) for open questions.
+**Current stage:** Initiation complete; Requirements review pending. All blocking MVP decisions are recorded. No application code yet. See the [Project Tracker](docs/project-tracker.md) for design-stage questions and the remaining Requirements approval step.
 
 ## Start here
 

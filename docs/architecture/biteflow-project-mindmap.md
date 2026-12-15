@@ -167,8 +167,10 @@ erDiagram
     MENU_ITEM ||--o{ ORDER_ITEM : referenced_by
     ORDER ||--o{ ORDER_STATUS_HISTORY : records
     ORDER ||--o{ DELIVERY_OFFER : offered_through
-    USER ||--o{ DELIVERY_PROFILE : may_have
+    USER ||--o| DELIVERY_PROFILE : may_have
+    DELIVERY_PROFILE ||--o{ DELIVERY_OFFER : receives
     ORDER ||--o| DELIVERY_ASSIGNMENT : fulfilled_by
+    DELIVERY_PROFILE ||--o{ DELIVERY_ASSIGNMENT : performs
     USER ||--o{ NOTIFICATION : receives
     ORDER ||--o{ NOTIFICATION : relates_to
 ~~~

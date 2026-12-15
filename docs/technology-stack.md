@@ -2,8 +2,8 @@
 
 **Project:** BiteFlow — Food Delivery Order Tracking & Management Platform  
 **Author:** Vedant Otari  
-**Version:** 1.0  
-**Last updated:** 13 December 2026  
+**Version:** 1.1  
+**Last updated:** 15 December 2026  
 **Status:** Proposed baseline — Next.js selected for the frontend; review the remaining choices before implementation.
 
 This document records the recommended languages, frameworks, libraries, data stores, integrations, testing tools, and deployment technologies for BiteFlow.
@@ -202,6 +202,8 @@ The agreed MVP authentication direction is registration and sign-in using either
 | PostgreSQL | Persist OTP/session metadata where appropriate. |
 | Redis | Optional later addition for distributed throttling and short-lived data. |
 
+SMS in India requires DLT registration of the sender ID and message templates through the provider, usually by a registered business. Confirm this before relying on phone OTP. For local development, use email OTP or a development-only fake sender that is never enabled in production.
+
 Security requirements:
 
 - Store OTP hashes rather than plaintext OTP values.
@@ -271,6 +273,8 @@ Potential jobs include email/SMS delivery, notification retries, restaurant resp
 Persist important deadlines and job-relevant state in PostgreSQL. Queue jobs should be retryable and idempotent. Do not rely only on in-memory timers for business-critical timeouts.
 
 Redis and BullMQ are not required for the first implementation slice.
+
+**MVP timeouts without Redis:** the 5-minute restaurant response window and 2-minute delivery offers are core MVP rules, so they are needed before Redis/BullMQ. Store each deadline (for example `expires_at`) in PostgreSQL. Run a short-interval `@nestjs/schedule` job that expires overdue orders and offers with a conditional update. Also check the deadline when a late response arrives, so a slow sweep never accepts an expired offer.
 
 ## 9. File and image storage
 
@@ -463,19 +467,19 @@ GitHub Actions
 
 | Phase | Deliverable | Main technologies |
 |---|---|---|
-| 1 | Repository and application setup | Next.js, NestJS, TypeScript |
+| 1 | Repository, both apps, local PostgreSQL/PostGIS, and CI running lint, type checks, and tests | Next.js, NestJS, TypeScript, Docker Compose, GitHub Actions |
 | 2 | Database schema and migrations | PostgreSQL, PostGIS, Prisma |
-| 3 | Authentication and role authorization | NestJS, OTP provider, JWT/session design |
+| 3 | Authentication and role authorization, with negative access tests | NestJS, OTP provider, JWT/session design |
 | 4 | Restaurant onboarding and menu management | Next.js, NestJS, PostgreSQL |
 | 5 | Customer discovery, serviceability, and cart | Next.js, TanStack Query, PostGIS |
-| 6 | Checkout and order lifecycle | NestJS, PostgreSQL transactions |
-| 7 | Delivery assignment and live updates | Socket.IO |
-| 8 | Persistent notifications and background jobs | PostgreSQL; Redis/BullMQ when needed |
+| 6 | Checkout and order lifecycle, including the restaurant response timeout | NestJS, PostgreSQL transactions, `@nestjs/schedule` |
+| 7 | Manual delivery assignment, then sequential offers with expiry and live updates | NestJS, Socket.IO |
+| 8 | Persistent notifications; Redis/BullMQ only if needed | PostgreSQL |
 | 9 | Admin reporting and operational workflows | Next.js, Recharts |
-| 10 | Automated testing and security checks | Jest, Supertest, Vitest, Playwright |
-| 11 | Containerized deployment and CI/CD | Docker, Nginx, VPS, GitHub Actions |
+| 10 | End-to-end tests and the release security checklist | Playwright |
+| 11 | Production deployment, backups, and monitoring | Docker, Nginx, VPS, Sentry |
 
-Build small end-to-end slices. Do not install or configure every optional dependency before the feature that needs it is scheduled.
+Build small end-to-end slices. Each phase adds its own unit and API tests, and CI runs from phase 1. Do not install or configure every optional dependency before the feature that needs it is scheduled. Another option is a walking skeleton: a thin version of phases 2–7 for one order journey, then widen each phase.
 
 ## 15. Technologies deliberately excluded from the initial architecture
 

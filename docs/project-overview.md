@@ -1,8 +1,8 @@
 # BiteFlow Project Overview
 
 **Author:** Vedant Otari  
-**Version:** 0.3  
-**Last updated:** 13 December 2026  
+**Version:** 0.4  
+**Last updated:** 15 December 2026  
 **Status:** Draft
 
 BiteFlow is a learning project for a multi-restaurant food delivery marketplace in India. It is a responsive web app for customers, restaurants, delivery partners, and administrators. The owner is the product decision-maker and solo developer; AI can assist with drafting and building.
@@ -20,16 +20,14 @@ The MVP includes accounts and role access, restaurant applications and approval,
 - Online payment is deferred beyond the MVP. A payment provider may be chosen later.
 - Users register with either an email address or phone number and verify it with a one-time code. They can add the other contact method to their profile later.
 - Restaurants use weekly hours, can pause or close manually, provide a preparation estimate, and have a configurable order response window.
-- Serviceability uses a configurable distance radius around each restaurant.
 - Delivery partners apply through BiteFlow and need administrator approval.
 - Restaurant serviceability uses estimated road distance and a configurable radius with a 5 km default.
-- Customers may cancel before restaurant acceptance. After acceptance, only operations may cancel. Prepaid orders are fully refunded when rejected, timed out, or cancelled before acceptance; other cases are handled individually if online payment is added later.
-- Restaurants pay commission and customers may pay fees; exact amounts remain open.
+- Customers may cancel before restaurant acceptance. After acceptance, only operations may cancel. The refund direction for a later online-payment release is noted in [Deferred Features](deferred-features.md).
 - This project does not establish legal, tax, privacy, food-safety, or payment compliance for a real launch.
 
 ## Where the project is
 
-Initiation and requirements drafts exist. The owner has selected the product direction. Detailed values and technical choices remain open; requirements are not baselined. The owner plans to operate and maintain the product after release. See [Project Tracker](project-tracker.md) for next steps and [SDLC Lifecycle Guide](SDLC%20Lifecycle%20Guide.md) for the project flow.
+The project is in the requirements stage and the gate is open. The owner has confirmed the MVP scope and key values. Open questions and acceptance examples remain before requirements are baselined. A technology stack is proposed, and no code exists yet. The owner plans to operate and maintain the product after release. See [Project Tracker](project-tracker.md) for next steps and [SDLC Lifecycle Guide](SDLC%20Lifecycle%20Guide.md) for the project flow.
 
 ## Client project learning
 

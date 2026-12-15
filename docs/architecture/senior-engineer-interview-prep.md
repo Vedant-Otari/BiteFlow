@@ -2,7 +2,7 @@
 
 **Purpose:** A living HLD, LLD, system architecture and trade-off Q&A document. Expand it as development phases progress.
 
-**Status:** Initial question set. Answers describe the agreed target design unless stated otherwise; they are not proof that implementation is complete.
+**Status:** Initial question set. Answers describe the proposed target design (the design stage has not started) unless stated otherwise; they are not proof that implementation is complete.
 
 ## 1. High-level design
 

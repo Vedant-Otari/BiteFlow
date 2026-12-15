@@ -8,7 +8,8 @@ Start with [README](README.md), then review the short docs under `docs/`. The pr
 
 ## Working approach
 
-- Keep documentation in Markdown and keep it concise. The core set is project overview, product requirements, project tracker, and SDLC lifecycle guide.
+- Keep documentation in Markdown and keep it concise. The core set is the project overview, product requirements (MVP features, deferred features, acceptance examples), project tracker, and SDLC lifecycle guide.
+- Decisions (`D#`) and open questions (`Q#`) live in the project tracker. When a business value changes, also update the engineering reference docs that repeat it (mind map, security overview, interview prep).
 - Do not create PDFs or document-ID headers. Use short `D#` references for decisions when useful.
 - Do not invent business policies. Leave unresolved behavior open or configurable until the user decides it.
 - For meaningful scope or policy changes, update the product requirements and tracker so the current direction stays clear.

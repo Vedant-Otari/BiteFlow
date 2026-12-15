@@ -36,9 +36,10 @@ This is the short status and planning note. Keep important choices visible so be
 | D17 | Users can request account and associated data deletion |
 | D18 | In-app notifications are included; maps provider is chosen during design |
 | D19 | Owner plans to operate and maintain the product after release |
-| D20 | COD partner collects the full customer amount, retains the fixed ₹20 delivery fee as delivery compensation, and remits the remaining cash to BiteFlow. BiteFlow records the 10% restaurant commission and ₹10 platform fee as ₹40 revenue, and records the remaining ₹270 as payable to the restaurant for a ₹300 food subtotal. Restaurant payout cadence is recorded separately in D21. |
+| D20 | COD partner collects the full customer amount, retains the fixed ₹20 delivery fee as delivery compensation, and remits the remaining cash to BiteFlow. BiteFlow records the 10% restaurant commission and ₹10 platform fee as ₹40 revenue, and records the remaining ₹270 as payable to the restaurant for a ₹300 food subtotal. |
+| D21 | BiteFlow settles accumulated restaurant payables weekly, after reconciliation. |
 
-| D21 | BiteFlow settles accumulated restaurant payables weekly, after reconciliation. |\n\nSee [MVP Features](mvp-features.md), [Deferred Features](deferred-features.md), and [Technology Stack](technology-stack.md) for the scoped features and design-phase stack record. Record new answers as D22 onward.
+See [MVP Features](mvp-features.md), [Deferred Features](deferred-features.md), and [Technology Stack](technology-stack.md) for the scoped features and design-phase stack record. Record new answers as D22 onward.
 
 ## Open questions
 
@@ -48,7 +49,6 @@ These are questions only, not proposed answers. "Manual" or "out of scope for th
 
 | # | Question | Why it matters |
 |---|---|---|
-| Q1 | How often does BiteFlow pay restaurants the accumulated COD amount owed to them (D20)? | Defines settlement operations, payable aging, and admin reporting. |
 | Q2 | Tracking: status-only updates, or live partner location on a map? | Live location needs browser geolocation while the partner's page is open, maps cost, and more privacy care. |
 | Q3 | How does a restaurant or partner notice a new order or offer when the dashboard is not open? (Options to compare: sound alert on an open dashboard, browser push, SMS.) | With in-app notifications only, the 5-minute and 2-minute windows (D9, D11) could auto-cancel many orders. |
 | Q4 | Which partners are eligible for an offer, and after how many expired or declined offers (or minutes) does manual assignment start? Who is alerted? | Defines the dispatch loop and admin workload. |

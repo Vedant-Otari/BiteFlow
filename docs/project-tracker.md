@@ -56,6 +56,7 @@ These are questions only, not proposed answers. "Manual" or "out of scope for th
 
 | # | Question | Why it matters |
 |---|---|---|
+| — | No blocking Requirements questions remain. | The owner has answered Q1–Q7; only acceptance-example approval remains. |
 
 **Needed during design:**
 

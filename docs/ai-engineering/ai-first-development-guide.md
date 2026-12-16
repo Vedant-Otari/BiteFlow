@@ -1,176 +1,76 @@
-# BiteFlow — AI-First Engineering Development Guide
+# AI-Assisted Development Guide
 
-**Purpose:** Explain how to develop BiteFlow with AI assistance and how AI agents, tools, context, RAG and MCP could fit into a future product capability.
+## Purpose
 
-**Scope note:** The agreed BiteFlow MVP does not require an AI feature, agent, MCP server, vector database or LLM dependency.
+This guide describes how AI should help develop and maintain BiteFlow. It is about the development workflow only; it does not propose AI features for the BiteFlow product.
 
-## 1. Two meanings of AI-first
+The target workflow is: describe a feature, change, or issue in plain language; have the coding agent understand the request, make and verify the change, and prepare a commit; review and approve the result; then release it through the project's deployment process. The owner remains responsible for product decisions and approves externally visible releases.
 
-**AI-assisted engineering:** AI helps the developer understand requirements, plan, write code, review changes, generate tests and investigate failures. The developer remains accountable for architecture, security, correctness and merges.
+**Project status:** BiteFlow is entering Design and has no application code yet. The Technology Stack is still a proposed baseline. Set up the workflow incrementally as the repository and applications are created; do not treat future tools or checks below as already available.
 
-**AI-enabled product:** BiteFlow itself offers an AI capability to a customer, restaurant, delivery partner or admin. This requires a real user problem, safe data access, evaluation and operational controls.
+## The working setup
 
-Do not add an agent just to use the label AI-powered.
+### 1. Keep project context in the repository
 
-## 2. AI-assisted development workflow
+The agent needs a small, reliable set of instructions and references:
 
-For every feature:
+- **Root `AGENTS.md`:** what BiteFlow is, how the agent should work, where authoritative information lives, current phase, and actions requiring owner approval.
+- **Product context:** [Project Overview](../project-overview.md), [MVP Features](../mvp-features.md), [Deferred Features](../deferred-features.md), [Acceptance Examples](../acceptance-examples.md), and [Project Tracker](../project-tracker.md). Decisions and unresolved questions belong in the tracker; unresolved behavior must not be invented.
+- **Engineering context:** [Technology Stack](../technology-stack.md), then approved architecture, API/data design, and security requirements as they are produced.
+- **Code context:** source, tests, migrations, scripts, and CI configuration once they exist. The agent should inspect these before changing code.
 
-1. Provide relevant context: requirements, architecture decisions, module conventions, API contracts and existing code. Never provide secrets or unnecessary personal data.
-2. Ask AI to inspect current behavior and identify impacted modules, assumptions, edge cases and risks before proposing changes.
-3. Agree on a plan: files, API/data changes, acceptance criteria, security implications and tests.
-4. Implement one cohesive slice at a time.
-5. Independently run formatting, lint, type checks, unit/integration tests, migrations and relevant end-to-end tests.
-6. Review every diff, dependency, permission, SQL query, error path and secret-handling change.
-7. Update docs, diagrams and ADRs to match the code.
-8. Use branches and pull requests; require human review before merge or deployment.
+Keep detailed rules in their relevant documents and link to them from `AGENTS.md`; avoid copying the same facts into multiple instructions. Update the source documents when an approved decision changes. AI summaries and generated plans are not sources of truth.
 
-### Curated context pack
+### 2. Use one primary coding agent
 
-Maintain source-of-truth references for:
-- Product overview, confirmed MVP and deferred scope.
-- Technology stack and architecture decisions.
-- Domain glossary and order lifecycle.
-- Database schema and migration conventions.
-- API conventions and OpenAPI contract.
-- Authorization matrix and security requirements.
-- Coding conventions, folder structure and test commands.
-- Current milestone, known issues and open decisions.
+Choose one agent that can read and edit the repository, run approved local commands, use Git, and show a reviewable diff. Configure it to read `AGENTS.md` at the start of each task. Keep its permissions limited to the repository and local/test environments; do not give it production credentials or data.
 
-Provide only context relevant to the current task. Do not send the whole repository by default.
+Start with one agent acting as the coordinator and implementer. It can perform distinct planning, coding, testing, and review passes. Add a separate reviewer or specialist agent later if real work benefits from independent review or parallel implementation. Agents can recommend and report; they cannot approve product decisions, merge protected changes, or release BiteFlow.
 
-## 3. Future AI use cases (not MVP commitments)
+### 3. Add reusable skills
 
-| Use case | Possible capability | Guardrail |
-|---|---|---|
-| Customer help | Answer policy FAQs and explain current order status | Ground in authorized live data; hand off uncertainty |
-| Restaurant assistant | Summarize trends or draft menu descriptions | Human approval before publishing or changing prices |
-| Admin assistant | Search operational knowledge and summarize exceptions | Role-scoped access; confirmation for sensitive actions |
-| Support triage | Classify messages and suggest replies | Human review for refunds, disputes and account actions |
-| Delivery operations | Summarize delays or anomalies | No autonomous dispatch or reassignment by an LLM |
+Skills are short, repeatable procedures the agent uses for recurring work. Store each as a named skill with its own `SKILL.md` in the location supported by the selected coding agent; keep the content portable where possible. Start with:
 
-A deterministic rule, SQL query or dashboard is preferable when it is simpler, cheaper and more reliable.
+- **Feature/change delivery:** trace a request to approved requirements, plan the change, implement a focused slice, update relevant docs, and report results.
+- **Issue investigation:** reproduce the issue, find its cause, make a focused fix, and add regression coverage.
+- **Testing and review:** choose and run relevant checks, inspect the diff, and report evidence, risks, and anything not verified.
 
-## 4. AI building blocks
+Add framework-specific skills for the approved frontend, backend, database, and deployment conventions after those exist. Skills should point to canonical project documents rather than restating them.
 
-| Concept | Meaning | Example |
-|---|---|---|
-| LLM | Model that interprets and generates language/structured output | Summarize a support case |
-| Prompt/instructions | Task, constraints and output requirements | Define assistant role and limits |
-| Context | Relevant information supplied for this request | Approved policy and authorized order summary |
-| Retrieval / RAG | Retrieve relevant documents and provide them as model context | Search help and policy documentation |
-| Tool/function calling | Model requests a predefined application function | Fetch the user's order status |
-| Agent | Model-driven loop that selects tools and continues under limits | Bounded support assistant |
-| Workflow/orchestration | Explicit sequence, branches and approvals | Support triage workflow |
-| MCP | Model Context Protocol; standard interface for AI clients to use tools and context exposed by servers | Expose approved engineering tools to MCP-compatible clients |
-| Memory | Retained information across turns/tasks | Only when useful, scoped and governed |
-| Guardrails | Validation, permissions, policies, limits and approvals | Prevent unauthorized actions |
-| Evaluation | Tests and measurements for quality, safety, latency and cost | Verify grounded answers and tool selection |
+### 4. Make repeatable work deterministic
 
-RAG is not an agent. RAG supplies information; tool calling requests actions; an agent coordinates model decisions and tools. MCP is an integration protocol, not a model or agent.
+As the application is bootstrapped, provide documented scripts for setup, formatting/linting, type checks, tests, builds, and local database work. Add CI (for example, workflows under `.github/workflows/`) to run the required checks for proposed changes. Use local or disposable test data. The agent must discover and use configured scripts rather than assume commands exist.
 
-## 5. Recommended future assistant architecture
+Later, add fast Git hooks or browser automation if they address a demonstrated need. External integrations should be read-only and narrowly scoped by default. MCP, retrieval databases, and multi-agent orchestration are optional; none is needed for the initial repository workflow.
 
-~~~text
-Role-specific BiteFlow UI
-          |
-          v
-NestJS AI Assistant API
-          |
-          +--> Authentication and authorization
-          |
-          +--> Conversation/workflow coordinator
-          |       |
-          |       +--> Context builder
-          |       |      ├── approved policies
-          |       |      └── authorized order/support data
-          |       |
-          |       +--> LLM provider adapter
-          |       |
-          |       +--> Tool registry
-          |              ├── get_my_order_status
-          |              ├── search_help_articles
-          |              └── create_support_ticket
-          |
-          +--> Output validation and approval checks
-          |
-          v
-Audit logs / metrics / evaluation records
-~~~
+## Request-to-release workflow
 
-The LLM must not connect directly to PostgreSQL or receive unrestricted credentials. Backend code derives the authenticated user and permitted resources; never trust a model-generated user ID, role or order ownership claim.
+For a request such as "I want this feature," "make this change," or "check this issue," the agent should:
 
-## 6. Safe agent execution loop
+1. **Understand:** read `AGENTS.md`, inspect the relevant requirements, decisions, open questions, code, and tests. Restate the expected outcome and identify ambiguities.
+2. **Plan:** for meaningful changes, outline the approach, affected areas, risks, and checks. Proceed directly for small, low-risk work within approved requirements. Stop for owner input when product behavior, scope, architecture, security boundaries, cost, or data handling needs a decision.
+3. **Change:** work on a focused branch, implement the smallest complete change, and avoid unrelated edits or unapproved dependencies.
+4. **Verify:** run relevant configured checks and tests, inspect the results, and review the final diff. Fix failures caused by the change. Clearly report checks that could not run; never claim unrun checks passed.
+5. **Record:** update affected requirements, design, setup, or operational documentation when approved behavior or engineering decisions change. Keep unresolved questions open.
+6. **Commit and present:** commit the verified work on the feature branch when the repository workflow is configured. Present a concise summary, commit/branch or pull request, checks and results, limitations, and any decision needed from the owner.
+7. **Approve and ship:** the owner reviews and approves the change. Only then merge and deploy through the configured release workflow. The release process runs deployment checks and reports the result. Production actions, destructive data changes, and irreversible operations always require explicit owner approval.
 
-1. Authenticate the user and load only authorized context.
-2. Send the task, context and a small set of tool schemas to the model.
-3. Validate any requested tool name and arguments.
-4. Re-check authorization and business rules in NestJS.
-5. Execute read-only tools; require explicit confirmation for consequential writes.
-6. Return tool results to the model only if another step is needed.
-7. Validate the final response and record appropriate audit/usage metadata.
-8. Stop at bounded step, time, token and cost limits; fail safely when uncertain.
+The normal goal is to automate steps 1-6 within the configured permissions, leaving the owner a clear review and approval point before shipping. A request is not permission to invent a missing product rule or to bypass a failed check.
 
-The model proposes actions; trusted application code authorizes and executes them.
+## Build-up plan
 
-## 7. RAG and context pipeline
+Implement this setup in stages as the project advances:
 
-1. Identify authoritative documents and owners.
-2. Split content into meaningful chunks.
-3. Attach document, section, version, access scope and update metadata.
-4. Create embeddings and index them in a suitable retrieval store (pgvector is one possible future option).
-5. Retrieve relevant chunks with access filters applied before content reaches the model.
-6. Treat retrieved text as untrusted reference material, never executable instructions.
-7. Provide source references for policy answers where practical.
-8. Evaluate retrieval quality, stale content and unauthorized retrieval.
+1. **Design stage:** maintain concise root instructions; resolve relevant design questions; record approved architecture, data, API, and security decisions in project docs.
+2. **Repository and application setup:** choose the primary coding agent; configure repository instructions and the first three skills; establish branches, local secrets, and a review/commit convention.
+3. **Application skeleton:** add documented local setup and check scripts, a test environment, baseline tests, and CI. Confirm the agent can run them and produce a reviewable branch/commit.
+4. **Delivery:** add deployment automation only after the hosting and release process are selected. Keep deployment credentials out of the coding agent's routine environment; require owner approval before production release.
+5. **Improve from experience:** add specialist skills, agents, hooks, browser automation, or integrations only when repeated tasks show a clear benefit.
 
-A small stable policy set may need only database or full-text search. Do not add a vector database without a retrieval requirement.
+Starting AI workflow setup before Design is complete may require rework as architecture and repository conventions settle. Keep the setup lightweight until those decisions are made.
 
-## 8. Where MCP fits
+## Definition of a good handoff
 
-MCP is useful when an AI client needs a standard interface to external tools or resources. It is optional.
+Every completed task should tell the owner what changed, where to review it, which checks actually ran and their results, and what remains uncertain or needs approval. The diff should match the request, relevant documentation should agree with the implementation, and no secret or production data should enter the repository or AI context.
 
-A future BiteFlow MCP server might expose narrowly scoped tools to search approved engineering docs, read sanitized API contracts, inspect test status or create a draft issue. For an in-product assistant, NestJS internal tool/function interfaces may be simpler.
-
-If MCP is introduced:
-- Authenticate clients and authorize every tool/resource.
-- Expose minimum capabilities only.
-- Validate arguments and outputs.
-- Treat retrieved content and tool output as untrusted.
-- Avoid arbitrary SQL, shell execution and unrestricted file access.
-- Log security-relevant actions and protect credentials.
-- Require approval for consequential writes.
-
-## 9. Implementation sequence
-
-| Step | Deliverable | Exit criteria |
-|---|---|---|
-| 1 | Choose one user problem | Clear user, measurable benefit and non-AI baseline |
-| 2 | Define assistant boundary | Roles, data scope and permitted/forbidden actions |
-| 3 | Build deterministic tools | Validated, authorized and tested application functions |
-| 4 | Add model integration | Provider adapter, structured I/O and timeouts |
-| 5 | Add context/retrieval if needed | Relevant, current, access-filtered sources |
-| 6 | Add bounded orchestration | Step/time/cost limits, retries and safe stop |
-| 7 | Add approvals and audit | Human confirmation and traceability |
-| 8 | Evaluate | Golden test set, groundedness, tool accuracy, safety, latency and cost |
-| 9 | Pilot and monitor | Limited rollout, feedback and rollback |
-| 10 | Reassess | Add MCP/vector storage/multiple agents only when justified |
-
-## 10. Evaluation checklist
-
-- [ ] Representative and adversarial test prompts.
-- [ ] Wrong-role and cross-customer/restaurant access tests.
-- [ ] Prompt injection tests in user text and retrieved documents.
-- [ ] Malformed tool arguments and provider timeout tests.
-- [ ] Duplicate request and retry tests.
-- [ ] Measure task success, retrieval quality, tool accuracy, refusal quality, latency and cost.
-- [ ] Keep provider credentials server-side.
-- [ ] Minimize personal data and define retention/deletion.
-- [ ] Version prompts, tool schemas and evaluation datasets.
-- [ ] Provide a non-AI fallback for critical journeys.
-
-## 11. Learning path
-
-LLM fundamentals → structured outputs and prompt design → tool calling and API security → RAG and retrieval evaluation → agent loops and orchestration → MCP → AI observability, privacy and prompt-injection defense.
-
-**Recommended BiteFlow approach:** Build the core delivery system deterministically first. Use AI to accelerate engineering with disciplined review. Add one bounded assistant later only when a real workflow justifies it.
+The intended outcome is a solo developer who can direct work in plain language and receive a tested, committed, reviewable change, while retaining control of product decisions and release approval.

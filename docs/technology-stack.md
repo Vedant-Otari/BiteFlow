@@ -475,11 +475,11 @@ GitHub Actions
 | 6 | Checkout and order lifecycle, including the restaurant response timeout | NestJS, PostgreSQL transactions, `@nestjs/schedule` |
 | 7 | Manual delivery assignment, then sequential offers with expiry and live updates | NestJS, Socket.IO |
 | 8 | Persistent notifications; Redis/BullMQ only if needed | PostgreSQL |
-| 9 | Admin reporting and operational workflows | Next.js, Recharts |
+| 9 | Admin reporting — post-MVP / pending owner decision; not part of the confirmed MVP | Next.js, Recharts (only if approved later) |
 | 10 | End-to-end tests and the release security checklist | Playwright |
 | 11 | Production deployment, backups, and monitoring | Docker, Nginx, VPS, Sentry |
 
-Build small end-to-end slices. Each phase adds its own unit and API tests, and CI runs from phase 1. Do not install or configure every optional dependency before the feature that needs it is scheduled. Another option is a walking skeleton: a thin version of phases 2–7 for one order journey, then widen each phase.
+The [Milestone & Feature Delivery Plan](planning/milestone-feature-delivery-plan.md) is the source of truth for implementation sequencing; this table is a technology-oriented reference, not a competing schedule. Build small end-to-end slices. Each phase adds its own unit and API tests, and CI runs from phase 1. Do not install or configure every optional dependency before the feature that needs it.
 
 ## 15. Technologies deliberately excluded from the initial architecture
 

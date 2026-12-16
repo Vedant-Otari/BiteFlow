@@ -12,7 +12,7 @@ BiteFlow is a multi-restaurant food-delivery marketplace for India. Customers or
 mindmap
   root((BiteFlow))
     Customer
-      Email or phone OTP
+      Email OTP (MVP)
       Profile and addresses
       Discover restaurants
       Browse menu and cart
@@ -180,13 +180,13 @@ This is a conceptual domain view, not a finalized Prisma schema. Exact cardinali
 ## 6. Important business rules
 
 - Restaurant and delivery-partner applications require admin approval.
-- Customer registration uses either email or phone OTP; the other contact can be added later.
-- Serviceability uses estimated road distance and a configurable radius (5 km default).
+- MVP registration uses email OTP. Phone OTP and account recovery are deferred.
+- Serviceability uses a straight-line shortlist followed by estimated road routing and a configurable radius (5 km default); route results are cached with configurable expiry.
 - Restaurants have weekly hours, manual pause/close and a preparation estimate.
 - An unanswered restaurant order expires after 5 minutes and is cancelled/notified.
 - Customers can cancel before restaurant acceptance; after acceptance, cancellation is operations-only.
-- Delivery offers are sequential: one eligible partner at a time, 2-minute response window; manual assignment is the fallback.
-- MVP payment method is COD only.
+- Delivery offers are sequential: one eligible partner at a time, 2-minute response window; manual assignment is the fallback. Partner location refreshes periodically while online; stale locations are excluded.
+- MVP payment method is COD only; the partner confirms cash collection when marking Delivered.
 - Current fees: 10% restaurant commission, ₹20 delivery fee and ₹10 platform fee per customer order.
 - In-app notifications are in scope; online payments, ratings, coupons, advanced search and native mobile apps are deferred.
 
@@ -221,7 +221,7 @@ flowchart TB
 |---|---|
 | Responsive web application | Native mobile apps |
 | Four role experiences | Separate native apps per role |
-| Email/phone OTP | Alternative auth if justified |
+| Phone OTP and account recovery | Deferred beyond MVP |
 | Restaurant and partner approval | Advanced onboarding automation |
 | Menu and availability | Ratings, reviews and coupons |
 | Serviceability, cart and COD | Online payments and refunds |

@@ -1,13 +1,13 @@
 # BiteFlow Milestone & Feature Delivery Plan
 
-**Author:** Vedant Otari  
-**Version:** 0.2  
-**Last updated:** 16 December 2026  
-**Status:** Draft — pending owner review
+**Author:** Vedant Otari
+**Version:** 1.0
+**Last updated:** 16 December 2026
+**Status:** Published - owner-approved delivery plan
 
-> This is an initial delivery proposal based on the approved Requirements baseline. It is not an implementation commitment. Review and revise the milestones, scope, and sequence before treating this plan as approved.
+> This owner-approved plan sequences implementation of the approved Requirements baseline. It guides delivery; it does not add product scope or make calendar commitments.
 
-## Changes in v0.2
+## Change history
 
 - Reworked the roadmap into M0–M8 and made M2 the first thin, end-to-end vertical slice.
 - Moved persistent in-app notification storage/module into M1; browser push and sound alerts remain in M7.
@@ -20,7 +20,7 @@
 
 ## 1. Purpose
 
-This document proposes how BiteFlow's approved MVP requirements can be delivered in manageable milestones.
+This document defines how BiteFlow's approved MVP requirements are grouped into owner-approved milestones.
 
 BiteFlow has four stakeholder interfaces:
 
@@ -44,9 +44,9 @@ The platform should be treated as one product with role-specific interfaces shar
 7. **Avoid premature infrastructure.** Introduce optional infrastructure such as Redis/BullMQ only when a planned feature needs it.
 8. **Keep REST and PostgreSQL authoritative.** Real-time events improve responsiveness but must not become the only source of order or notification state.
 
-## 3. Proposed milestone overview
+## 3. Approved milestone overview
 
-The following sequence is provisional until the owner reviews this draft. M0 is a design milestone; M1–M8 are implementation and release milestones.
+The owner-approved sequence is M0 for Design, followed by M1-M8 for implementation and release. M0 resolves the remaining implementation-level design values before build work begins.
 
 | ID | Milestone | Main outcome | Primary stakeholders |
 |---|---|---|---|
@@ -68,7 +68,7 @@ M2 deliberately uses seeded/controlled approved accounts and a minimal dataset s
 
 **Objective:** Resolve the cross-cutting design decisions required to begin implementation. Avoid designing every screen in detail before its feature is scheduled.
 
-**Proposed deliverables:**
+**Deliverables:**
 
 - Order state machine, including allowed transitions, rejected transitions, cancellation boundaries, and timeout behavior.
 - Core ERD and ownership/relationship model for users, roles, restaurants, menus, orders, delivery assignments, and notifications.
@@ -76,19 +76,19 @@ M2 deliberately uses seeded/controlled approved accounts and a minimal dataset s
 - Role/resource authorization matrix.
 - REST API conventions, error format, pagination conventions where needed, and Socket.IO event/room authorization conventions.
 - Architecture and module boundaries for the modular monolith.
-- Decisions for routing provider and serviceability strategy, including cost, latency, straight-line prefiltering, and caching considerations.
-- Design decision for the source and freshness of delivery-partner location used to determine the nearest eligible partner.
-- Design decision for what evidence confirms COD cash collection at delivery completion. Do not infer or add a separate confirmation behavior before this decision is made.
+- Implement D29: straight-line PostGIS shortlist followed by estimated road routing, with address-pair result caching and configurable expiry. Select the provider and expiry value during Design.
+- Implement D35: capture partner location on going online and refresh periodically; exclude stale locations. Set refresh and staleness thresholds during Design.
+- Implement D36: marking a COD order Delivered confirms full cash collection by the partner.
 - Non-functional requirements and an initial test strategy.
 - Concise architecture decision records for material choices.
 
-**Design questions to resolve:** Q8–Q16 in [Project Tracker](../project-tracker.md).
+**Approved decisions:** D29-D38 in [Project Tracker](../project-tracker.md). Remaining Design work is limited to the provider and numeric implementation values tracked as Q8, Q12, Q14, Q15, and Q17.
 
 **Wireframes:** Create the relevant stakeholder screens just in time, at the start of each milestone, and review them before implementing that milestone. M0 should establish the main journey and navigation concepts, not require detailed wireframes for every screen.
 
 **Exit criteria:**
 
-- Cross-cutting design questions have documented decisions or explicit MVP deferrals.
+- Approved cross-cutting decisions are documented; remaining provider and numeric values have owners and tracker references.
 - Core data ownership, role permissions, and order transitions are clear enough to implement.
 - The first end-to-end workflow is specified.
 - The owner has reviewed the design decisions baseline.
@@ -97,7 +97,7 @@ M2 deliberately uses seeded/controlled approved accounts and a minimal dataset s
 
 **Objective:** Establish a runnable development foundation and shared capabilities required by all stakeholder journeys.
 
-**Proposed scope:**
+**Scope:**
 
 - Repository and application structure for the Next.js frontend and NestJS backend.
 - Local development environment and PostgreSQL/PostGIS setup.
@@ -105,7 +105,7 @@ M2 deliberately uses seeded/controlled approved accounts and a minimal dataset s
 - CI checks for formatting/linting, type checking, tests, and builds.
 - Shared application shell and role-specific route/layout boundaries.
 - OTP sign-in and session handling based on the approved design.
-- Implement email OTP first. Keep phone OTP behind a configuration/feature flag until the SMS provider and applicable India DLT sender/template prerequisites are completed.
+- Implement email OTP for the MVP. Phone OTP is deferred beyond MVP (D37); do not include it in MVP acceptance scope.
 - Backend role and resource authorization foundations.
 - Persistent in-app notification table/model and notification module/API foundation. Later milestones use this capability; browser push is not part of M1.
 - Common validation, error handling, structured logging, and health checks.
@@ -118,17 +118,17 @@ M2 deliberately uses seeded/controlled approved accounts and a minimal dataset s
 - Database migrations can be applied to a clean development database.
 - Seed scripts create repeatable test accounts and records for each relevant role.
 - CI runs successfully on the project workflow.
-- Email OTP sign-in works; phone OTP remains safely disabled until its provider/DLT prerequisites are met.
+- Email OTP sign-in works for MVP; phone OTP is not included.
 - Protected routes and APIs enforce role/resource access; negative authorization tests pass.
 - In-app notifications can be persisted and retrieved through the backend.
 
-**Risk/dependency:** The approved authentication requirement allows either email or phone. Email OTP is the first implementation path. Do not claim the phone path is production-ready until its SMS/DLT prerequisites are met. If those prerequisites cannot be met for the intended release, obtain an explicit owner decision rather than silently narrowing the approved requirement.
+**Deferred scope:** Phone OTP is outside the MVP by D37. Reconsider it in a later phase after provider and applicable DLT prerequisites are known.
 
 ### M2 — First end-to-end workflow
 
 **Objective:** Prove the core marketplace value with the smallest complete customer-to-doorstep journey.
 
-**Proposed scope:**
+**Scope:**
 
 - Use seeded, approved customer, restaurant, and delivery-partner accounts.
 - Use a minimal seeded restaurant/menu dataset and a controlled serviceable test address.
@@ -137,7 +137,7 @@ M2 deliberately uses seeded/controlled approved accounts and a minimal dataset s
 - Restaurant receives and accepts the order through a minimal dashboard.
 - Admin views the order and manually assigns an approved delivery partner.
 - Protect manual assignment against duplicate requests, double-clicks, and concurrent assignment attempts by multiple admins.
-- Delivery partner views the assignment, confirms pickup, and marks the delivery complete.
+- Delivery partner views the assignment, confirms pickup, then marks the COD delivery complete while confirming full cash collection (D36).
 - Customer can retrieve the order's status milestones.
 - Use REST polling/refetch for status refresh; PostgreSQL remains the source of truth.
 - Persist relevant in-app notifications using the M1 notification foundation.
@@ -151,7 +151,7 @@ M2 deliberately uses seeded/controlled approved accounts and a minimal dataset s
 - A seeded customer can place a COD order and the order is persisted once.
 - A seeded restaurant can accept the order.
 - Admin can assign one partner; duplicate/concurrent assignment attempts cannot assign multiple partners.
-- The assigned partner can confirm pickup and delivery.
+- The assigned partner can confirm pickup and delivery, including full COD cash collection at completion.
 - Customer can retrieve the final Delivered status through REST.
 - The core journey is demonstrated end to end and its automated tests pass.
 
@@ -159,7 +159,7 @@ M2 deliberately uses seeded/controlled approved accounts and a minimal dataset s
 
 **Objective:** Replace seeded-only participation with the approved MVP onboarding and account-management capabilities.
 
-**Proposed scope:**
+**Scope:**
 
 - Restaurant application, profile management, and admin approve/reject workflow.
 - Restaurant weekly opening hours and manual pause/close controls.
@@ -168,7 +168,7 @@ M2 deliberately uses seeded/controlled approved accounts and a minimal dataset s
 - Delivery-partner application with complete profile/contact details and admin approve/reject workflow.
 - Delivery-partner profile and online/available status controls, according to the approved design.
 - Customer profile/account controls needed to submit an account and associated-data deletion request.
-- Record account deletion requests. Retention, anonymization, and processing rules remain subject to Q9; do not invent a retention period.
+- Record account deletion requests and apply D30: remove or anonymize personal data and retain necessary order/financial records for 6 months after processing the request.
 - Admin views for application review and the relevant marketplace records.
 
 **Primary stakeholders:** Restaurant, Delivery partner, Admin, Customer.
@@ -186,12 +186,12 @@ M2 deliberately uses seeded/controlled approved accounts and a minimal dataset s
 
 **Objective:** Expand the thin M2 ordering path into the complete approved customer discovery, cart, and checkout experience.
 
-**Proposed scope:**
+**Scope:**
 
 - Customer profile and delivery-address management.
 - Restaurant discovery based on approval, operating status, selected address, and serviceability.
 - Restaurant details and menu browsing.
-- Serviceability using the approved configurable radius and estimated road-distance approach.
+- Serviceability using the approved configurable radius, straight-line shortlist, and estimated road routing/cache approach (D29, D34).
 - Single-restaurant cart and no minimum order value.
 - Item availability validation and checkout blocking when a cart item is unavailable.
 - Price revalidation at checkout and customer confirmation when the total changes.
@@ -218,7 +218,7 @@ M2 deliberately uses seeded/controlled approved accounts and a minimal dataset s
 
 **Objective:** Complete restaurant order processing and implement reliable, persisted deadline handling once for reuse by later workflows.
 
-**Proposed scope:**
+**Scope:**
 
 - Restaurant order inbox and order detail.
 - New-order in-app notification using the persistent M1 notification module.
@@ -249,7 +249,7 @@ M2 deliberately uses seeded/controlled approved accounts and a minimal dataset s
 
 **Objective:** Complete delivery-partner operations and make manual assignment safe for normal operational use.
 
-**Proposed scope:**
+**Scope:**
 
 - Admin order operations view and manual assignment workflow.
 - Partner view of assigned delivery, pickup/drop-off details, and delivery status.
@@ -278,9 +278,9 @@ M2 deliberately uses seeded/controlled approved accounts and a minimal dataset s
 
 **Objective:** Automate delivery offers and add real-time/push communication without making transient events the source of truth.
 
-**Proposed scope:**
+**Scope:**
 
-- Determine eligible partners using the approved service area, approval, online/available status, and location-freshness rules.
+- Determine eligible partners using the approved service area, approval, online/available status, and D35 location-freshness rules.
 - Offer delivery sequentially to the nearest eligible partner, up to five unique partners or the entire eligible pool when fewer than five exist.
 - Persist each offer deadline in PostgreSQL (for example, `expires_at`).
 - Reuse the deadline-processing pattern introduced in M5: scheduled expiry sweep with conditional updates and deadline checks on late acceptance.
@@ -312,7 +312,7 @@ M2 deliberately uses seeded/controlled approved accounts and a minimal dataset s
 
 **Objective:** Verify the MVP as an integrated product and prepare repeatable deployment and basic operations.
 
-**Proposed scope:**
+**Scope:**
 
 - End-to-end regression across all four stakeholder journeys.
 - Full acceptance-example coverage and defect resolution.
@@ -333,7 +333,7 @@ M2 deliberately uses seeded/controlled approved accounts and a minimal dataset s
 - No unresolved release-blocking security or data-integrity defects remain.
 - Core customer-to-delivery workflow passes in the release environment.
 - Backup/restore and rollback procedures have been checked.
-- Phone OTP is enabled only when its provider/DLT prerequisites are satisfied; any deviation from the approved email-or-phone requirement has an explicit owner decision.
+- Phone OTP is excluded from the MVP; any later addition requires a separate scope decision.
 - Owner reviews and approves the release.
 
 ## 5. Cross-cutting work
@@ -375,7 +375,7 @@ The milestone mapping is a delivery/test-planning aid; it does not change the me
 
 ## 7. Estimation and scheduling
 
-**No calendar dates are assigned in this draft.** The milestone sequence and dependencies can be reviewed now, but reliable estimates depend on the M0 design decisions and the owner's available development time.
+**No calendar dates are assigned.** The owner approved estimating milestones after M0, when design decisions and available development time are clearer.
 
 After M0 is approved:
 
@@ -389,19 +389,20 @@ After M0 is approved:
 
 Use one consistent sizing convention after M0 (for example, S = up to one week, M = one to two weeks, L = two to four weeks of focused solo-development effort). These are planning bands, not promises; adjust them if the owner's actual capacity or design complexity differs.
 
-## 8. Open review notes
+## 8. Remaining Design details
 
-These items require owner review or confirmation. They do not silently add features to the MVP.
+These implementation values remain open and are tracked in the [Project Tracker](../project-tracker.md):
 
-1. **Admin reporting:** `technology-stack.md` section 14 mentions admin reporting with Recharts, but admin reporting is not listed in the approved `mvp-features.md`. It is excluded from this plan and marked post-MVP / pending owner decision in the technology reference.
-2. **Phone OTP dependency:** The MVP allows email or phone OTP. Email OTP is the first implementation path; phone OTP depends on the SMS provider and applicable DLT prerequisites. Confirm the release approach if those prerequisites are unavailable.
-3. **COD completion semantics:** D20 says the delivery partner collects the full customer amount. Q16 asks whether marking an order Delivered is sufficient evidence of cash collection or whether the design needs a separate confirmation. No new workflow is assumed here.
-4. **Serviceability cost and latency:** Q8 selects the routing approach/provider; Q14 addresses shortlist, caching, and cost/latency strategy.
-5. **Partner location freshness:** Q15 must define how a partner location is obtained and how stale location data affects eligibility/nearest-first ordering.
+- Select the routing provider (Q8) and configurable cache expiry (Q14) for the approved D29 approach.
+- Set the concrete test-scale target (Q12) within the approved learning-project baseline.
+- Set the periodic location refresh interval and staleness threshold (Q15) for D35.
+- Set the sign-in OTP verification-attempt limit (Q17).
+
+Admin reporting and product-scope choices have owner decisions recorded in D30-D38. They are not open plan questions.
 
 ## 9. Change control and review
 
-This plan is a draft and must be reviewed against the approved Requirements baseline.
+This published plan is governed by the approved Requirements baseline. Material scope or sequence changes require owner review and an update to this plan.
 
 When a requirement or product decision changes:
 
@@ -424,4 +425,4 @@ The [Milestone & Feature Delivery Plan](milestone-feature-delivery-plan.md) is t
 
 ---
 
-**Review status:** Awaiting owner review. This document remains Draft until the owner approves the milestone sequence, scope, and planning assumptions.
+**Publication record:** Owner approved the M0-M8 sequence and scope on 16 December 2026. Estimates and calendar dates remain intentionally unset until after M0.

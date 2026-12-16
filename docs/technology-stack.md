@@ -1,9 +1,9 @@
 # Technology Stack
 
-**Project:** BiteFlow — Food Delivery Order Tracking & Management Platform  
-**Author:** Vedant Otari  
-**Version:** 1.1  
-**Last updated:** 15 December 2026  
+**Project:** BiteFlow — Food Delivery Order Tracking & Management Platform
+**Author:** Vedant Otari
+**Version:** 1.2
+**Last updated:** 16 December 2026
 **Status:** Proposed baseline — Next.js selected for the frontend; review the remaining choices before implementation.
 
 This document records the recommended languages, frameworks, libraries, data stores, integrations, testing tools, and deployment technologies for BiteFlow.
@@ -23,7 +23,7 @@ The stack is selected for a solo-developer project that should demonstrate pract
 | Primary database | PostgreSQL | Relational data and transactional consistency. |
 | Geospatial extension | PostGIS | Restaurant serviceability and distance queries. |
 | ORM | Prisma | Schema management, type-safe database access, and migrations. |
-| Authentication | Email/phone OTP with token-based sessions | Matches the agreed registration experience. |
+| Authentication | Email OTP with token-based sessions for MVP; phone OTP deferred | Matches the current MVP decision; phone OTP needs a later scope decision and provider readiness. |
 | Deployment | Docker Compose on an Ubuntu VPS | Reproducible deployment with manageable infrastructure. |
 | CI/CD | GitHub Actions | Automated checks, image builds, and deployment. |
 
@@ -475,7 +475,7 @@ GitHub Actions
 | 6 | Checkout and order lifecycle, including the restaurant response timeout | NestJS, PostgreSQL transactions, `@nestjs/schedule` |
 | 7 | Manual delivery assignment, then sequential offers with expiry and live updates | NestJS, Socket.IO |
 | 8 | Persistent notifications; Redis/BullMQ only if needed | PostgreSQL |
-| 9 | Admin reporting — post-MVP / pending owner decision; not part of the confirmed MVP | Next.js, Recharts (only if approved later) |
+| 9 | Admin reporting - excluded from MVP | Reconsider only through a later scope decision. |
 | 10 | End-to-end tests and the release security checklist | Playwright |
 | 11 | Production deployment, backups, and monitoring | Docker, Nginx, VPS, Sentry |
 

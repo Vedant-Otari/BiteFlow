@@ -33,7 +33,7 @@
 
 ## 3. Authentication and authorization
 
-MVP direction: email or phone OTP. Documented rules specify 10-minute validity and up to 3 sends per email/phone in 15 minutes. The other contact can be added later; account recovery is handled by an administrator after verification.
+MVP direction: email OTP only. Phone OTP and account recovery are deferred beyond the MVP. Email codes expire after 10 minutes; up to 3 can be sent per email in 15 minutes. Use a documented verification-attempt limit when the authentication design is completed.
 
 Controls:
 - Generate codes with a cryptographically secure random generator.
@@ -95,7 +95,7 @@ Never trust role, user ID, restaurant ID or order ownership asserted by the clie
 - Restrict backup and administration access.
 - Use anonymized/synthetic development data.
 - Encrypt backups and test restore.
-- Define retention/deletion for account and associated-data requests.
+- For account/data deletion, remove or anonymize personal data and retain necessary order/financial records for 6 months (D30).
 - Audit privileged data access where appropriate.
 
 ## 7. Network and infrastructure security

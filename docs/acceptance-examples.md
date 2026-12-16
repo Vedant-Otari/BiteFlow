@@ -1,8 +1,8 @@
 # Acceptance Examples
 
 **Author:** Vedant Otari  
-**Version:** 1.0  
-**Last updated:** 15 December 2026  
+**Version:** 1.1<br>
+**Last updated:** 16 December 2026<br>
 **Status:** Published — owner-approved Requirements baseline
 
 Acceptance examples turn the confirmed MVP rules into cases that can be checked. The owner approved examples A1–A28 on 15 December 2026 as part of the Requirements baseline. During build, a slice is done when its examples pass. They cover confirmed rules (D#). Remaining gaps point only to design-stage questions (Q#) in the [Project Tracker](project-tracker.md). All data is fake.
@@ -12,14 +12,14 @@ Acceptance examples turn the confirmed MVP rules into cases that can be checked.
 | # | Given | When | Then |
 |---|---|---|---|
 | A1 | A new user enters `asha@example.com` | They request a code | A code is sent and is valid for 10 minutes (D15) |
-| A2 | Three codes were sent to the same email or phone in the last 15 minutes | A fourth code is requested | No code is sent and the user is asked to try later (D15) |
+| A2 | Three codes were sent to the same email in the last 15 minutes | A fourth code is requested | No code is sent and the user is asked to try later (D15, D37) |
 | A3 | A code was issued 11 minutes ago | The user submits it | Sign-in fails; the user may request a new code within the send limit |
 
 ## Discovery
 
 | # | Given | When | Then |
 |---|---|---|---|
-| A4 | Restaurant "Test Dhaba" is approved, open, and uses the 5 km default radius | A customer selects an address 4 km away by road | The restaurant is shown (D13; routing design: Q8) |
+| A4 | Restaurant "Test Dhaba" is approved, open, and uses the 5 km default radius | A customer selects an address 4 km away by road | The restaurant is shown using the approved straight-line shortlist and road-routing approach (D13, D29) |
 | A5 | The same restaurant | The customer's address is 6 km away by road | The restaurant is not shown |
 | A6 | The restaurant is paused or outside its weekly hours | A customer browses | It is not available for ordering (D11) |
 | A7 | A restaurant application is still pending | A customer browses | The restaurant is not shown (D4) |
@@ -43,7 +43,7 @@ Acceptance examples turn the confirmed MVP rules into cases that can be checked.
 | A15 | A partner declines or the offer expires | — | The order is offered to the next nearest eligible partner, without offering to the same partner twice for this order (D25) |
 | A16 | Five offers expire or are declined, or all available eligible partners have been tried | No partner accepts | The order enters manual assignment and an administrator is notified (D25) |
 | A17 | A partner's offer expired | They tap "Accept" late | The acceptance is refused and the order is not assigned to them |
-| A18 | A partner has accepted | They confirm pickup, then delivery | The customer sees each status milestone, ending with "Delivered"; no live location map is shown (D23) |
+| A18 | A partner has accepted a COD order | They confirm pickup, then mark it Delivered | The customer sees each status milestone, ending with "Delivered"; the partner confirms full COD collection; no live location map is shown (D23, D36) |
 
 ## Access and administration
 
@@ -53,7 +53,7 @@ Acceptance examples turn the confirmed MVP rules into cases that can be checked.
 | A20 | A restaurant user is signed in | They try to edit another restaurant's menu | Access is denied |
 | A21 | A delivery partner's application is pending | Orders become ready nearby | The partner receives no offers (D12) |
 | A22 | An administrator approves a restaurant application | — | The restaurant can go live (D4) |
-| A23 | A user requests account deletion | — | The request is recorded for processing (D17; retention policy is a design question Q9) |
+| A23 | A user requests account deletion | The request is processed | Personal data is removed or anonymized; necessary order/financial records are retained for 6 months after processing the request (D17, D30) |
 
 ## Cart, checkout and notifications
 

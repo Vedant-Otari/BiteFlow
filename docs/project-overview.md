@@ -1,8 +1,8 @@
 # BiteFlow Project Overview
 
 **Author:** Vedant Otari  
-**Version:** 0.6  
-**Last updated:** 15 December 2026  
+**Version:** 0.7<br>
+**Last updated:** 16 December 2026<br>
 **Status:** Approved baseline
 
 BiteFlow is a learning project for a multi-restaurant food delivery marketplace in India. It is a responsive web app for customers, restaurants, delivery partners, and administrators. The owner is the product decision-maker and solo developer; AI can assist with drafting and building.
@@ -18,10 +18,12 @@ The MVP includes accounts and role access, restaurant applications and approval,
 - BiteFlow manages delivery partners and assignments.
 - Restaurants apply and need administrator approval before going live.
 - Online payment is deferred beyond the MVP. A payment provider may be chosen later.
-- Users register with either an email address or phone number and verify it with a one-time code. They can add the other contact method to their profile later.
+- Users register and sign in with email OTP for the MVP. Phone OTP and account recovery are deferred beyond the MVP (D31, D37).
 - Restaurants use weekly hours, can pause or close manually, provide a preparation estimate, and have a configurable order response window.
 - Delivery partners apply through BiteFlow and need administrator approval.
 - Menu prices are treated as tax-inclusive for MVP display, with no separate tax line; this is not a tax-compliance determination.
+- Serviceability uses a straight-line shortlist followed by estimated road routing, with a configurable radius (5 km default). Restaurant-specific radius is the MVP service-area model (D29, D34).
+- Account deletion removes or anonymizes personal data; necessary order and financial records are retained for 6 months after processing the request (D30).
 - Customers can cancel immediately before restaurant acceptance; the customer and restaurant are notified. After acceptance, only operations may cancel. The refund direction for a later online-payment release is noted in [Deferred Features](deferred-features.md).
 - This project does not establish legal, tax, privacy, food-safety, or payment compliance for a real launch.
 

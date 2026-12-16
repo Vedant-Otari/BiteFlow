@@ -1,8 +1,8 @@
 # SDLC Lifecycle Guide – BiteFlow
 
-**Author:** Vedant Otari  
-**Version:** 1.0  
-**Last updated:** 15 December 2026  
+**Author:** Vedant Otari
+**Version:** 1.0
+**Last updated:** 15 December 2026
 **Status:** Published
 
 ## Purpose
@@ -56,11 +56,11 @@ Record important product and technical decisions in the project documentation. W
 
 **Completed:** Initiation and Requirements
 
-As of 15 December 2026:
+As of 16 December 2026:
 
 - **Initiation:** complete. The project overview was approved as the Initiation baseline.
-- **Requirements:** complete. Decisions Q1–Q7 and acceptance examples A1–A28 were approved by the owner and published.
-- **Design:** next stage. Design questions Q8–Q13 remain to be resolved and documented.
+- **Requirements:** complete. Requirements and acceptance examples A1-A28 were owner-approved and published on 15 December 2026.
+- **Design:** next stage. Provider, numeric implementation values, and OTP attempt limit Q8, Q12, Q14, Q15, and Q17 remain to be resolved.
 - **Build, Test, Release, and Operate:** not started. No application source code has been implemented yet.
 
 The phase status and outstanding decisions are maintained in the [Project Tracker](project-tracker.md). The agreed product scope is described in [MVP Features](mvp-features.md) and [Deferred Features](deferred-features.md).

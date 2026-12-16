@@ -1,15 +1,15 @@
 # MVP Features
 
 **Author:** Vedant Otari  
-**Version:** 1.1  
-**Last updated:** 15 December 2026  
+**Version:** 1.2<br>
+**Last updated:** 16 December 2026<br>
 **Status:** Published
 
 This document lists the features planned for BiteFlow's first usable release. The product owner has confirmed this scope and the blocking MVP rules. Design-stage decisions remain tracked in [Project Tracker](project-tracker.md).
 
 ## Customer
 
-- Register and sign in with either email or phone using a one-time code. Codes expire after 10 minutes; up to 3 can be sent per email or phone in 15 minutes. Add the other contact method later. Account recovery is handled by an administrator after verification.
+- Register and sign in using email OTP. Codes expire after 10 minutes; up to 3 can be sent per email in 15 minutes. Phone OTP and account recovery are deferred beyond the MVP (D31, D37).
 - Manage profile and delivery addresses.
 - Request account and associated data deletion.
 - Browse approved, available restaurants that serve the selected address.
@@ -23,6 +23,7 @@ This document lists the features planned for BiteFlow's first usable release. Th
 
 - Apply to join BiteFlow and wait for administrator approval.
 - Manage restaurant profile, menu, prices, and item availability.
+- Support multiple staff accounts for each restaurant (D32).
 - Set weekly opening hours and manually pause or close ordering.
 - Provide a preparation estimate shown to the customer.
 - Receive orders through the dashboard and browser push notifications where permission is granted; play a sound alert while the dashboard is open.
@@ -39,17 +40,20 @@ This document lists the features planned for BiteFlow's first usable release. Th
 
 - Review and approve or reject restaurant and delivery-partner applications.
 - Approve delivery-partner applications with complete profile and contact details.
-- Manage marketplace accounts and monitor orders and delivery progress.
+- Manage marketplace accounts and monitor orders and delivery progress. Admin and operations use one combined role (D32).
 - Receive an admin notification and manually assign a delivery partner when the eligible partner pool is exhausted or 5 offers expire or are declined.
 - Handle exceptions and cancellations after restaurant acceptance.
 
 ## Shared behavior
 
 - Restrict each user to actions and records allowed for their role.
-- Determine restaurant serviceability using estimated road distance and a configurable radius with a 5 km default per restaurant.
+- Determine serviceability with a straight-line PostGIS shortlist followed by estimated road routing, using a configurable radius with a 5 km default per restaurant. Cache route results per address pair with a configurable expiry (D29).
+- Capture delivery-partner location when they go online and refresh periodically. Stale locations are ineligible for nearest-first dispatch; Design will set the timing thresholds (D35).
+- Marking a COD delivery complete confirms collection of the full customer amount (D36).
 - Keep one restaurant per cart; enforce no minimum order value.
 - Block checkout if a cart item becomes unavailable until the customer removes or replaces it. Revalidate prices at checkout and show any revised total before order placement.
 - Treat menu prices as tax-inclusive in the MVP; do not show a separate tax calculation or line. This is a learning-project scope assumption, not a tax-compliance determination.
+- For account/data deletion, remove or anonymize personal data and retain necessary order/financial records for 6 months after processing the request (D30).
 - Charge 10% restaurant commission on the order subtotal, a fixed ₹20 delivery fee, and a ₹10 platform fee per customer order.
 - Keep order state updates consistent and record key status changes.
 

@@ -4,7 +4,7 @@ BiteFlow is a solo-developer learning project for a food delivery marketplace in
 
 ## Project state
 
-Start with [README](README.md), then review the short docs under `docs/`. The project is between initiation review and requirements agreement. Do not describe proposed requirements or policies as approved.
+Start with [README](README.md), then review the short docs under `docs/`. Initiation and Requirements are owner-approved and baselined; the project is entering Design. Treat proposed design choices as proposals until the owner records a decision in the project tracker.
 
 ## Working approach
 

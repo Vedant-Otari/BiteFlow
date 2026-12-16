@@ -17,7 +17,7 @@ BiteFlow is a learning project for building a multi-restaurant food delivery web
 ## Engineering reference
 
 8. [Developer Learning Roadmap](docs/engineering/developer-learning-roadmap.md) — concepts and skills gained by building BiteFlow.
-9. [AI-First Engineering Guide](docs/ai-engineering/ai-first-development-guide.md) — AI-assisted development, agents, RAG, tools and MCP.
+9. [AI-Assisted Development Guide](docs/ai-engineering/ai-first-development-guide.md) — project context, coding agents, skills, and the request-to-release workflow.
 10. [Senior Engineer Interview Preparation](docs/architecture/senior-engineer-interview-prep.md) — evolving HLD/LLD and architecture Q&A.
 11. [Security Overview](docs/security/biteflow-security-overview.md) — security controls and verification checklist.
 12. [Project Mind Map](docs/architecture/biteflow-project-mindmap.md) — product, architecture and data-flow diagrams.

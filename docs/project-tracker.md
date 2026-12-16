@@ -1,8 +1,8 @@
 # Project Tracker
 
-**Author:** Vedant Otari  
-**Version:** 1.0  
-**Last updated:** 15 December 2026  
+**Author:** Vedant Otari
+**Version:** 1.0
+**Last updated:** 16 December 2026
 **Status:** Published — Initiation and Requirements baselined
 
 This is the short status and planning note. Keep important choices visible so behavior is not invented during coding.
@@ -31,8 +31,8 @@ This is the short status and planning note. Keep important choices visible so be
 | D12 | Delivery partners apply in BiteFlow; administrators approve complete profile/contact details |
 | D13 | Serviceability uses a configurable 5 km default radius and estimated road distance |
 | D14 | MVP defers ratings, coupons, and advanced search |
-| D15 | Registration uses either email or phone with a one-time code (10-minute validity; 3 sends per 15 minutes); the other contact can be added later |
-| D16 | Account recovery is verified and handled by an administrator |
+| D15 | MVP sign-in uses email OTP; codes are valid for 10 minutes, with up to 3 sends per email in 15 minutes. Phone OTP is deferred by D37. |
+| D16 | Account recovery is excluded from MVP by D31; any future recovery method remains undecided. |
 | D17 | Users can request account and associated data deletion |
 | D18 | In-app notifications are included; maps provider is chosen during design |
 | D19 | Owner plans to operate and maintain the product after release |
@@ -45,8 +45,18 @@ This is the short status and planning note. Keep important choices visible so be
 | D26 | A cart contains items from one restaurant only; there is no minimum order value. If an item is unavailable, checkout is blocked until the customer removes or replaces it. Prices are revalidated at checkout and any changed total is shown before order placement. |
 | D27 | Menu prices are treated as tax-inclusive for the MVP; no separate tax calculation or line is shown. This is a product-scope assumption, not a tax-compliance determination. |
 | D28 | Customer cancellation before restaurant acceptance is immediate; the restaurant and customer are notified. After acceptance, only operations may cancel. |
+| D29 | Serviceability uses a straight-line PostGIS shortlist followed by estimated road routing. Choose the routing provider during Design and cache results per address pair with a configurable expiry. |
+| D30 | For account/data deletion, remove or anonymize personal data when the request is processed and retain necessary order/financial records for 6 months after processing. |
+| D31 | Account recovery is out of MVP scope and may be reconsidered in a later phase. |
+| D32 | Restaurants may have multiple staff accounts; admin and operations use one combined role. |
+| D33 | MVP targets responsive web on current major desktop/mobile browsers, English, WCAG 2.2 AA, and Asia/Kolkata. Define a modest learning-project test-scale target during Design. |
+| D34 | MVP service areas use each restaurant's configurable radius; city/service-zone entities are not included. |
+| D35 | Capture delivery-partner location on going online and refresh periodically while online. Exclude stale locations from nearest-first dispatch; set the refresh interval and freshness threshold during Design. |
+| D36 | Marking a COD order Delivered also confirms the partner collected the full customer amount. |
+| D37 | MVP authentication uses email OTP only. Phone OTP is deferred; reconsider it after provider and India DLT prerequisites are ready. |
+| D38 | Admin reporting is excluded from the MVP. Reconsider only through a later scope decision. |
 
-See [MVP Features](mvp-features.md), [Deferred Features](deferred-features.md), and [Technology Stack](technology-stack.md) for the scoped features and design-phase stack record. Record new answers as D29 onward.
+See [MVP Features](mvp-features.md), [Deferred Features](deferred-features.md), and [Technology Stack](technology-stack.md) for the scoped features and design-phase stack record. Record new decisions as D39 onward.
 
 ## Open questions
 
@@ -56,21 +66,19 @@ These are questions only, not proposed answers. "Manual" or "out of scope for th
 
 | # | Question | Why it matters |
 |---|---|---|
-| — | No blocking Requirements questions remain. | The owner has answered Q1–Q7; only acceptance-example approval remains. |
+| - | No blocking Requirements questions remain. | Requirements and acceptance examples A1-A28 are owner-approved and baselined. |
 
 **Needed during design:**
 
 | # | Question | Why it matters |
 |---|---|---|
-| Q8 | Road distance (D13) needs a routing API per restaurant-address pair; straight-line PostGIS distance is free. Keep road distance, use it only on a straight-line shortlist, or accept straight-line for the MVP? | Provider cost, latency, and design. |
-| Q9 | After a deletion request (D17), which order and financial records are kept (anonymized) and for how long? | Data design. A real launch needs privacy review, for example under India's DPDP Act, 2023. |
-| Q10 | What evidence does an administrator check before recovering an account (D16)? How many wrong OTP attempts are allowed per code? | Admin-assisted recovery is a common social-engineering target. |
-| Q11 | One login per restaurant or several staff users? One admin role or a separate operations role? | Authorization model. |
-| Q12 | Non-functional basics: supported devices and browsers, language(s), accessibility target, time zone, and test-scale assumptions. | Design and test scope. |
-| Q13 | Are restaurant radii enough, or does nationwide intent (D6) need cities or service zones? | Data model and admin tools. |
-| Q14 | If road distance is retained (Q8), should serviceability first shortlist candidates with PostGIS straight-line distance, then call the routing provider, and what caching/expiry policy is acceptable? | Routing cost, latency, and result freshness. |
-| Q15 | What is the source and freshness policy for a delivery partner's location when they go online: one browser geolocation capture, periodic updates while online, or another approach? How should stale/unavailable location affect nearest-first eligibility? | D25 requires nearest eligible partners; dispatch needs a reliable location and freshness rule. |
-| Q16 | Does a partner marking an order Delivered also confirm that the full COD amount was collected, or should cash collection be represented separately? | D5 and D20 describe COD and cash handling, but the completion evidence is not yet specified. Do not assume a new workflow before this is decided. |
+| Q8 | Which routing provider should implement the approved road-distance approach? | Compare cost, coverage, latency, and service limits during Design. |
+| Q12 | What concrete test-scale target should the learning project use? | Needed to make performance checks repeatable. |
+| Q14 | What configurable expiry should be used for cached address-pair routing results? | Balances cost, latency, and route freshness. |
+| Q15 | What periodic location refresh interval and staleness threshold should dispatch use? | Needed to implement nearest-first eligibility reliably. |
+| Q17 | How many incorrect sign-in OTP attempts are allowed before a code is invalidated or verification is temporarily blocked? | Authentication and abuse controls. |
+
+Q9 is resolved by D30; Q10 by D31; Q11 by D32; Q13 by D34; and Q16 by D36. Q8 and Q14 share the approved approach in D29; only provider and expiry values remain open. Q12 and Q15 have approved direction in D33 and D35; their numeric thresholds remain open for Design. Q17 remains open for the authentication design.
 
 ## Risks and dependencies
 
@@ -78,7 +86,7 @@ These are questions only, not proposed answers. "Manual" or "out of scope for th
 - Maps provider affects design, cost, and availability. Online payments are outside the MVP.
 - Nationwide operations need test cases for different cities and addresses.
 - Role checks and order/payment consistency matter because the app handles account and transaction data.
-- SMS in India needs DLT registration of the sender ID and templates through the provider, usually by a registered business. Phone OTP may be blocked for a learning project; email OTP works without it.
+- SMS in India needs DLT registration of the sender ID and templates through the provider, usually by a registered business. Phone OTP is deferred beyond the MVP; the MVP uses email OTP.
 - The MVP is large for one developer: four role interfaces, real-time updates, geospatial checks, and dispatch. Build the thinnest complete order journey first.
 - Business rules are repeated across several docs. Treat this tracker and MVP Features as the source of truth and update the others when a value changes.
 - A real launch needs separate legal, privacy, tax, food-safety, and payment review.
@@ -88,18 +96,18 @@ These are questions only, not proposed answers. "Manual" or "out of scope for th
 | Stage | Purpose | Exit check |
 |---|---|---|
 | Initiate | Agree the problem, users, goal, and boundaries | Owner reviews the overview |
-| Requirements | Agree MVP behavior and key rules | **Complete — owner approved Q1–Q7 decisions and acceptance examples A1–A28 on 15 December 2026.** |
+| Requirements | Agree MVP behavior and key rules | **Complete - owner approved requirements and acceptance examples A1-A28 on 15 December 2026.** |
 | Design | Choose architecture, data, APIs, security, and integrations | Design is clear enough to build |
 | UI/UX | Sketch the main screens and user journeys | Main flows are reviewed |
 | Build and check | Implement small end-to-end slices | Each slice meets acceptance examples |
 | Release | Deploy and check the release | Owner confirms readiness |
 | Ongoing | Fix issues and improve the product | Prioritize and repeat the cycle |
 
-**Phase-gate record:** Initiation — approved (15 December 2026, D22). Requirements — approved and baselined (15 December 2026; Q1–Q7 answered; acceptance examples A1–A28 approved).\n\nDesign and screen work can overlap. Build and checking happen together. Owner review is the phase gate; the evidence can stay lightweight for a solo project. Record each gate decision here with a date.
+**Phase-gate record:** Initiation approved (15 December 2026, D22). Requirements approved and baselined (15 December 2026; acceptance examples A1-A28 approved). Design and screen work can overlap. Build and checking happen together. Owner review is the phase gate; evidence can stay lightweight for a solo project. Record each gate decision here with a date.
 
 ## Next steps
 
-1. Begin Design: resolve Q8–Q13 as design decisions and produce the order state machine, data model/ERD, authorization matrix, API contracts, and concise architecture decision records.
+1. Begin Design: resolve the remaining provider, routing-cache expiry, test-scale, partner-location timing, and sign-in OTP attempt values in Q8, Q12, Q14, Q15, and Q17. Produce the order state machine, data model/ERD, authorization matrix, API contracts, and concise architecture decision records.
 2. Finalize UI/UX wireframes for the customer, restaurant, delivery-partner, and admin journeys.
 3. Set up the development environment and CI, then build a walking skeleton: customer places a COD order, restaurant accepts, admin assigns a partner, and partner delivers.
 4. Add automated dispatch, timeouts, push notifications, and remaining journeys incrementally. Plan monitoring, support, and backups before release.

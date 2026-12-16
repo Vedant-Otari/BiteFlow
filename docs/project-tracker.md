@@ -68,6 +68,9 @@ These are questions only, not proposed answers. "Manual" or "out of scope for th
 | Q11 | One login per restaurant or several staff users? One admin role or a separate operations role? | Authorization model. |
 | Q12 | Non-functional basics: supported devices and browsers, language(s), accessibility target, time zone, and test-scale assumptions. | Design and test scope. |
 | Q13 | Are restaurant radii enough, or does nationwide intent (D6) need cities or service zones? | Data model and admin tools. |
+| Q14 | If road distance is retained (Q8), should serviceability first shortlist candidates with PostGIS straight-line distance, then call the routing provider, and what caching/expiry policy is acceptable? | Routing cost, latency, and result freshness. |
+| Q15 | What is the source and freshness policy for a delivery partner's location when they go online: one browser geolocation capture, periodic updates while online, or another approach? How should stale/unavailable location affect nearest-first eligibility? | D25 requires nearest eligible partners; dispatch needs a reliable location and freshness rule. |
+| Q16 | Does a partner marking an order Delivered also confirm that the full COD amount was collected, or should cash collection be represented separately? | D5 and D20 describe COD and cash handling, but the completion evidence is not yet specified. Do not assume a new workflow before this is decided. |
 
 ## Risks and dependencies
 

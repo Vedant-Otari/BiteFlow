@@ -1,4 +1,4 @@
-# AI-Assisted Development Guide
+# AI-First Development Guide
 
 ## Purpose
 
@@ -25,15 +25,15 @@ Keep detailed rules in their relevant documents and link to them from `AGENTS.md
 
 Choose one agent that can read and edit the repository, run approved local commands, use Git, and show a reviewable diff. Configure it to read `AGENTS.md` at the start of each task. Keep its permissions limited to the repository and local/test environments; do not give it production credentials or data.
 
-Start with one agent acting as the coordinator and implementer. It can perform distinct planning, coding, testing, and review passes. Add a separate reviewer or specialist agent later if real work benefits from independent review or parallel implementation. Agents can recommend and report; they cannot approve product decisions, merge protected changes, or release BiteFlow.
+Use the project manager as the coordinator and user-facing assistant. Codex specialist definitions are stored in `.codex/agents/`; the project manager can dispatch a bounded role when supported, or perform that specialist pass itself. Keep one implementer per overlapping file set. Agents can recommend and report; they cannot approve product decisions, merge protected changes, or release BiteFlow.
 
 ### 3. Add reusable skills
 
-Skills are short, repeatable procedures the agent uses for recurring work. Store each as a named skill with its own `SKILL.md` in the location supported by the selected coding agent; keep the content portable where possible. Start with:
+Skills are short, repeatable procedures the agent uses for recurring work. Portable Codex skills live in `.agents/skills/<name>/SKILL.md`; keep their content linked to canonical project docs. BiteFlow's initial skills cover:
 
 - **Feature/change delivery:** trace a request to approved requirements, plan the change, implement a focused slice, update relevant docs, and report results.
 - **Issue investigation:** reproduce the issue, find its cause, make a focused fix, and add regression coverage.
-- **Testing and review:** choose and run relevant checks, inspect the diff, and report evidence, risks, and anything not verified.
+- **Testing and review:** choose configured checks, inspect the diff, and report evidence, risks, and anything not verified.
 
 Add framework-specific skills for the approved frontend, backend, database, and deployment conventions after those exist. Skills should point to canonical project documents rather than restating them.
 
@@ -62,7 +62,7 @@ The normal goal is to automate steps 1-6 within the configured permissions, leav
 Implement this setup in stages as the project advances:
 
 1. **Design stage:** maintain concise root instructions; resolve relevant design questions; record approved architecture, data, API, and security decisions in project docs.
-2. **Repository and application setup:** choose the primary coding agent; configure repository instructions and the first three skills; establish branches, local secrets, and a review/commit convention.
+2. **Repository and application setup:** configure repository instructions, specialist roles, and reusable skills; establish branches, local secrets, and a review/commit convention.
 3. **Application skeleton:** add documented local setup and check scripts, a test environment, baseline tests, and CI. Confirm the agent can run them and produce a reviewable branch/commit.
 4. **Delivery:** add deployment automation only after the hosting and release process are selected. Keep deployment credentials out of the coding agent's routine environment; require owner approval before production release.
 5. **Improve from experience:** add specialist skills, agents, hooks, browser automation, or integrations only when repeated tasks show a clear benefit.
@@ -74,3 +74,11 @@ Starting AI workflow setup before Design is complete may require rework as archi
 Every completed task should tell the owner what changed, where to review it, which checks actually ran and their results, and what remains uncertain or needs approval. The diff should match the request, relevant documentation should agree with the implementation, and no secret or production data should enter the repository or AI context.
 
 The intended outcome is a solo developer who can direct work in plain language and receive a tested, committed, reviewable change, while retaining control of product decisions and release approval.
+
+## BiteFlow's AI software company workflow
+
+This repository uses the lightweight role-and-skill model from the AI Development Kit, adapted to BiteFlow's existing records. The project manager coordinates discovery, UX, architecture, development, review, testing, and operations. Specialist instructions are in [`company/roles/`](../../company/roles/), Codex agent profiles are in [`.codex/agents/`](../../.codex/agents/), and reusable procedures are in [`.agents/skills/`](../../.agents/skills/).
+
+The current project is already past Kickoff and Requirements. Resume at Design, using the approved baseline in `docs/`, the open Q# items in the tracker, and the M0 design outputs in the milestone plan. Do not recreate the starter kit's separate `project/requirements.md`, `project/state.json`, or gate engine: BiteFlow's tracker and approved documents remain the source of truth.
+
+For every substantial work item, the project manager reads the relevant requirements and decisions, asks only about unresolved behavior that affects the result, prepares a reviewable plan, routes focused work to specialists, and reports checks and evidence. Product decisions, Design approval, and release approval remain with the owner. Skill and agent files are instructions, not proof that work was performed; report what actually ran or was reviewed.

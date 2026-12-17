@@ -55,7 +55,7 @@ Do not create a second business API inside Next.js when the same responsibility 
 | TanStack Query | Client-side server-state fetching, caching, and synchronization. |
 | Zustand | Small client-side state such as cart and UI preferences. |
 | Socket.IO Client | Real-time order and delivery updates. |
-| Recharts | Admin dashboard charts. |
+| Recharts | Optional future data visualization; admin reporting is excluded from MVP scope (D38). |
 | Lucide React | Icons. |
 | date-fns | Date formatting and manipulation. |
 
@@ -188,13 +188,13 @@ Use database transactions for operations that must succeed or fail together, esp
 
 ## 5. Authentication and authorization
 
-The agreed MVP authentication direction is registration and sign-in using either an email address or phone number, verified with a one-time password (OTP). A user can add the other contact method later.
+The agreed MVP authentication direction is registration and sign-in using email OTP only. Phone OTP is deferred (D37); account recovery is out of MVP scope (D31). Do not design either as an MVP flow.
 
 ### Suggested components
 
 | Component | Purpose |
 |---|---|
-| NestJS Auth module | OTP issue, verification, session creation, and recovery workflows. |
+| NestJS Auth module | Email OTP issue, verification, and session creation. Recovery workflows are deferred with account recovery. |
 | JWT | Short-lived access token, if using bearer-token authentication. |
 | Refresh-token session | Renewing an authenticated session. |
 | Resend | Email delivery provider to evaluate. |
@@ -202,7 +202,7 @@ The agreed MVP authentication direction is registration and sign-in using either
 | PostgreSQL | Persist OTP/session metadata where appropriate. |
 | Redis | Optional later addition for distributed throttling and short-lived data. |
 
-SMS in India requires DLT registration of the sender ID and message templates through the provider, usually by a registered business. Confirm this before relying on phone OTP. For local development, use email OTP or a development-only fake sender that is never enabled in production.
+SMS in India requires DLT registration of the sender ID and message templates through the provider, usually by a registered business. This is relevant only if phone OTP is reconsidered in a later phase. For local development, use email OTP or a development-only fake sender that is never enabled in production.
 
 Security requirements:
 

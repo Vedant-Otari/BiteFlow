@@ -1,11 +1,11 @@
 # Acceptance Examples
 
 **Author:** Vedant Otari  
-**Version:** 1.1<br>
-**Last updated:** 16 December 2026<br>
-**Status:** Published — owner-approved Requirements baseline
+**Version:** 1.2<br>
+**Last updated:** 17 December 2026<br>
+**Status:** Published — owner-approved Requirements baseline with Design refinements
 
-Acceptance examples turn the confirmed MVP rules into cases that can be checked. The owner approved examples A1–A28 on 15 December 2026 as part of the Requirements baseline. During build, a slice is done when its examples pass. They cover confirmed rules (D#). Remaining gaps point only to design-stage questions (Q#) in the [Project Tracker](project-tracker.md). All data is fake.
+Acceptance examples turn the confirmed MVP rules into cases that can be checked. The owner approved examples A1–A28 on 15 December 2026 as part of the Requirements baseline. A14 was clarified for D42 and A29 was added for D43 during Design on 17 December 2026; these refinements do not reopen the Requirements baseline. During build, a slice is done when its applicable examples pass. All data is fake.
 
 ## Sign-in
 
@@ -14,6 +14,7 @@ Acceptance examples turn the confirmed MVP rules into cases that can be checked.
 | A1 | A new user enters `asha@example.com` | They request a code | A code is sent and is valid for 10 minutes (D15) |
 | A2 | Three codes were sent to the same email in the last 15 minutes | A fourth code is requested | No code is sent and the user is asked to try later (D15, D37) |
 | A3 | A code was issued 11 minutes ago | The user submits it | Sign-in fails; the user may request a new code within the send limit |
+| A29 | A new email OTP was issued; the user has submitted four incorrect codes for that challenge | They submit a fifth incorrect code, then try the previously issued correct code | The challenge is invalidated and the correct code is rejected; a new code is required, subject to the existing send limit (D43) |
 
 ## Discovery
 
@@ -39,7 +40,7 @@ Acceptance examples turn the confirmed MVP rules into cases that can be checked.
 
 | # | Given | When | Then |
 |---|---|---|---|
-| A14 | An order is marked ready and at least one eligible partner is available | The offer is made | Only the nearest eligible partner receives the offer; it expires after 2 minutes. Partners must be approved, online, available, and within the order's serviceable area (D25) |
+| A14 | An order is marked ready; two partners otherwise qualify, but the nearest location is 121 seconds old and the next-nearest was refreshed 30 seconds ago | The offer is made | The stale partner is excluded; only the nearest fresh eligible partner receives the offer, and it expires after 2 minutes. Partners must be approved, online, available, fresh within 120 seconds, and within the order's serviceable area (D25, D42) |
 | A15 | A partner declines or the offer expires | — | The order is offered to the next nearest eligible partner, without offering to the same partner twice for this order (D25) |
 | A16 | Five offers expire or are declined, or all available eligible partners have been tried | No partner accepts | The order enters manual assignment and an administrator is notified (D25) |
 | A17 | A partner's offer expired | They tap "Accept" late | The acceptance is refused and the order is not assigned to them |

@@ -1,8 +1,8 @@
 # BiteFlow Milestone & Feature Delivery Plan
 
 **Author:** Vedant Otari
-**Version:** 1.0
-**Last updated:** 16 December 2026
+**Version:** 1.1
+**Last updated:** 17 December 2026
 **Status:** Published - owner-approved delivery plan
 
 > This owner-approved plan sequences implementation of the approved Requirements baseline. It guides delivery; it does not add product scope or make calendar commitments.
@@ -15,6 +15,7 @@
 - Clarified REST polling/refetch as the interim update mechanism before Socket.IO is introduced in M7.
 - Added protection against duplicate and concurrent manual delivery assignment.
 - Added acceptance-example traceability for A1–A28, seed-data expectations, and open review notes.
+- Added Design refinements A14 and A29 for the approved D42 location-freshness and D43 OTP-attempt rules.
 - Added design questions for serviceability cost/latency, partner location freshness, and COD delivery confirmation.
 - Clarified that the delivery plan controls implementation sequencing and that admin reporting is not confirmed MVP scope.
 
@@ -76,19 +77,19 @@ M2 deliberately uses seeded/controlled approved accounts and a minimal dataset s
 - Role/resource authorization matrix.
 - REST API conventions, error format, pagination conventions where needed, and Socket.IO event/room authorization conventions.
 - Architecture and module boundaries for the modular monolith.
-- Implement D29: straight-line PostGIS shortlist followed by estimated road routing, with address-pair result caching and configurable expiry. Select the provider and expiry value during Design.
-- Implement D35: capture partner location on going online and refresh periodically; exclude stale locations. Set refresh and staleness thresholds during Design.
+- Implement D29 with D39-D40: straight-line PostGIS shortlist followed by self-hosted OSRM road routing; cache stable address-pair results for 24 hours with the approved invalidation rules.
+- Implement D35 with D42: capture partner location on going online, refresh every 30 seconds, and exclude locations stale for more than 120 seconds.
 - Implement D36: marking a COD order Delivered confirms full cash collection by the partner.
 - Non-functional requirements and an initial test strategy.
 - Concise architecture decision records for material choices.
 
-**Approved decisions:** D29-D38 in [Project Tracker](../project-tracker.md). Remaining Design work is limited to the provider and numeric implementation values tracked as Q8, Q12, Q14, Q15, and Q17.
+**Approved decisions:** D29-D43 in [Project Tracker](../project-tracker.md). The owner answered Q8, Q12, Q14, Q15, and Q17 on 17 December 2026. The [M0 Design Proposal](../design/m0-design-proposal.md) incorporates those values and awaits review as a complete Design baseline.
 
 **Wireframes:** Create the relevant stakeholder screens just in time, at the start of each milestone, and review them before implementing that milestone. M0 should establish the main journey and navigation concepts, not require detailed wireframes for every screen.
 
 **Exit criteria:**
 
-- Approved cross-cutting decisions are documented; remaining provider and numeric values have owners and tracker references.
+- Approved cross-cutting decisions are documented; no M0 numeric/provider questions remain open.
 - Core data ownership, role permissions, and order transitions are clear enough to implement.
 - The first end-to-end workflow is specified.
 - The owner has reviewed the design decisions baseline.
@@ -318,7 +319,7 @@ M2 deliberately uses seeded/controlled approved accounts and a minimal dataset s
 - Full acceptance-example coverage and defect resolution.
 - Security and authorization review.
 - Input validation, rate limits, secrets/configuration review, and dependency checks.
-- Performance checks against the agreed test-scale assumptions.
+- Performance checks against D41: 100 concurrent active sessions, 10 order placements per minute for 15 minutes, and app-only p95 below 1 second; report external-provider latency separately.
 - Production deployment configuration and CI/CD.
 - Database backup and restore verification.
 - Health checks, basic logging/monitoring, and error reporting.
@@ -329,7 +330,7 @@ M2 deliberately uses seeded/controlled approved accounts and a minimal dataset s
 
 **Exit criteria:**
 
-- All applicable acceptance examples A1–A28 pass in CI and the release verification environment.
+- All applicable acceptance examples A1–A29 pass in CI and the release verification environment.
 - No unresolved release-blocking security or data-integrity defects remain.
 - Core customer-to-delivery workflow passes in the release environment.
 - Backup/restore and rollback procedures have been checked.
@@ -354,11 +355,12 @@ These activities are not isolated to one milestone. Include them in every releva
 
 ## 6. Acceptance-example traceability
 
-Every approved acceptance example must map to at least one automated test. A milestone is complete only when the examples assigned to that milestone pass in CI. M8 runs the full A1–A28 regression suite.
+Every approved acceptance example must map to at least one automated test. A milestone is complete only when the examples assigned to that milestone pass in CI. M8 runs the full A1–A29 regression suite.
 
 | Acceptance example | Delivery milestone(s) | Coverage |
 |---|---|---|
 | A1–A3 | M1, M8 | OTP issue, expiry, and send limits |
+| A29 | M1, M8 | Fifth incorrect verification invalidates the OTP challenge |
 | A4–A5 | M4, M8 | Restaurant serviceability by selected address |
 | A6–A7 | M3, M4, M8 | Restaurant hours/availability and pending-approval visibility |
 | A8–A9 | M2, M4, M8 | COD total, commission/fees, and idempotent order creation |
@@ -389,14 +391,11 @@ After M0 is approved:
 
 Use one consistent sizing convention after M0 (for example, S = up to one week, M = one to two weeks, L = two to four weeks of focused solo-development effort). These are planning bands, not promises; adjust them if the owner's actual capacity or design complexity differs.
 
-## 8. Remaining Design details
+## 8. Design baseline review
 
-These implementation values remain open and are tracked in the [Project Tracker](../project-tracker.md):
+The owner-approved values for Q8, Q12, Q14, Q15, and Q17 are recorded as D39-D43. Review the [M0 Design Proposal](../design/m0-design-proposal.md) for the state machine, data model, session/security approach, authorization matrix, APIs, and module boundaries. The M0 phase gate remains open until the owner approves that complete design baseline.
 
-- Select the routing provider (Q8) and configurable cache expiry (Q14) for the approved D29 approach.
-- Set the concrete test-scale target (Q12) within the approved learning-project baseline.
-- Set the periodic location refresh interval and staleness threshold (Q15) for D35.
-- Set the sign-in OTP verification-attempt limit (Q17).
+Geocoding and visible map rendering are not selected by D39; decide them before implementing a milestone that depends on them. Recheck current versions, provider terms/prices, OSM coverage, and licensing/attribution obligations at implementation time.
 
 Admin reporting and product-scope choices have owner decisions recorded in D30-D38. They are not open plan questions.
 

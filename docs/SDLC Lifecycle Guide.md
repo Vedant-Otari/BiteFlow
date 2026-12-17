@@ -2,7 +2,7 @@
 
 **Author:** Vedant Otari
 **Version:** 1.0
-**Last updated:** 15 December 2026
+**Last updated:** 17 December 2026
 **Status:** Published
 
 ## Purpose
@@ -56,11 +56,11 @@ Record important product and technical decisions in the project documentation. W
 
 **Completed:** Initiation and Requirements
 
-As of 16 December 2026:
+As of 17 December 2026:
 
 - **Initiation:** complete. The project overview was approved as the Initiation baseline.
-- **Requirements:** complete. Requirements and acceptance examples A1-A28 were owner-approved and published on 15 December 2026.
-- **Design:** next stage. Provider, numeric implementation values, and OTP attempt limit Q8, Q12, Q14, Q15, and Q17 remain to be resolved.
+- **Requirements:** complete. Requirements and acceptance examples A1-A28 were owner-approved and published on 15 December 2026. Design refinements A14 and A29 record D42 and D43 without reopening that baseline.
+- **Design:** M0 proposal prepared for owner review. Q8, Q12, Q14, Q15, and Q17 were answered on 17 December 2026 and recorded as D39-D43. Application implementation has not started; the Design baseline still needs owner approval.
 - **Build, Test, Release, and Operate:** not started. No application source code has been implemented yet.
 
 The phase status and outstanding decisions are maintained in the [Project Tracker](project-tracker.md). The agreed product scope is described in [MVP Features](mvp-features.md) and [Deferred Features](deferred-features.md).

@@ -2,8 +2,8 @@
 
 **Project:** BiteFlow — Food Delivery Order Tracking & Management Platform
 **Author:** Vedant Otari
-**Version:** 1.2
-**Last updated:** 16 December 2026
+**Version:** 1.3
+**Last updated:** 17 December 2026
 **Status:** Proposed baseline — Next.js selected for the frontend; review the remaining choices before implementation.
 
 This document records the recommended languages, frameworks, libraries, data stores, integrations, testing tools, and deployment technologies for BiteFlow.
@@ -22,8 +22,9 @@ The stack is selected for a solo-developer project that should demonstrate pract
 | Real-time communication | Socket.IO | Order and delivery status updates. |
 | Primary database | PostgreSQL | Relational data and transactional consistency. |
 | Geospatial extension | PostGIS | Restaurant serviceability and distance queries. |
+| Routing engine | Self-hosted OSRM using OpenStreetMap road data (D39) | Estimated road distance and matrix queries; stable serviceability results use a 24-hour cache (D40). |
 | ORM | Prisma | Schema management, type-safe database access, and migrations. |
-| Authentication | Email OTP with token-based sessions for MVP; phone OTP deferred | Matches the current MVP decision; phone OTP needs a later scope decision and provider readiness. |
+| Authentication | Email OTP with browser sessions for MVP; phone OTP deferred | Five attempts per issued email OTP (D43); phone OTP needs a later scope decision and provider readiness. |
 | Deployment | Docker Compose on an Ubuntu VPS | Reproducible deployment with manageable infrastructure. |
 | CI/CD | GitHub Actions | Automated checks, image builds, and deployment. |
 
@@ -208,6 +209,7 @@ Security requirements:
 
 - Store OTP hashes rather than plaintext OTP values.
 - Enforce OTP expiry, attempt limits, and resend cooldowns.
+- Invalidate an email OTP after 5 incorrect verification attempts (D43); keep the approved expiry and send limits.
 - Rate-limit authentication endpoints.
 - Do not accept a role from an untrusted client as proof of authorization.
 - Check role, ownership, and resource-level permissions in NestJS.
@@ -245,16 +247,16 @@ Use PostgreSQL for persistent in-app notifications in the MVP. A separate notifi
 
 ## 7. Maps and location services
 
-Evaluate Google Maps Platform as the initial provider, with Mappls as an India-focused alternative.
+Self-hosted OSRM using OpenStreetMap road data is selected for MVP road-distance routing (D39). Cache stable address-pair serviceability results for 24 hours and invalidate them when endpoints, route profile, or data version changes (D40). Do not persist route results for changing partner GPS coordinates. BiteFlow must operate the routing service and review OSM attribution/licensing and coverage before implementation. This decision covers routing only; geocoding and visible map rendering remain separate choices. See the [M0 Design Proposal](design/m0-design-proposal.md).
 
 Potential services:
 
 - Geocoding: convert a customer-entered address into coordinates.
 - Maps JavaScript API: display maps and locations.
-- Routes API: obtain route/distance information where needed.
+- OSRM route/table services: obtain estimated road distance and candidate distance matrices.
 - PostGIS: apply BiteFlow's own restaurant serviceability-radius rules.
 
-Keep provider-specific calls behind a backend service interface. Restrict API keys by application, API, and environment. Review current pricing and terms before enabling paid APIs.
+Keep routing behind a backend service interface so the engine can be replaced without changing product rules. Review current pricing and terms before enabling any future paid geocoding/map APIs. Do not substitute a hosted routing API or change D29 caching behavior without an owner decision.
 
 The serviceability rule should be based on the agreed product rule and stored coordinates, not on a frontend-only distance calculation.
 

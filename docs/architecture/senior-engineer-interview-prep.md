@@ -2,7 +2,7 @@
 
 **Purpose:** A living HLD, LLD, system architecture and trade-off Q&A document. Expand it as development phases progress.
 
-**Status:** Initial question set. Answers describe the proposed target design (the design stage has not started) unless stated otherwise; they are not proof that implementation is complete.
+**Status:** Design proposal prepared for owner review. D39-D43 record the owner's approved routing, cache, test-scale, location-freshness, and OTP-attempt values. The full Design baseline is not yet approved and no application is implemented.
 
 ## 1. High-level design
 
@@ -51,7 +51,7 @@ Persist each transition with actor, timestamp and reason. Enforce transitions in
 **Expected answer:** Authenticate, then authorize both the action and the resource in NestJS. RBAC determines which operation a role may attempt; ownership checks determine which restaurant/order/account is accessible. A restaurant user can only change its own menu or orders. Frontend route guards are not a security boundary.
 
 ### Q11. How does restaurant serviceability work?
-**Expected answer:** Store restaurant/customer coordinates with an agreed spatial reference system. Use PostGIS for spatial checks against the configurable radius (5 km default). The product requirement refers to estimated road distance, so a routing provider may be needed; straight-line distance alone does not satisfy it. Put provider calls behind an adapter and test boundary/unavailable-route cases.
+**Expected answer:** Use PostGIS for the straight-line shortlist and self-hosted OSRM with OSM road data for estimated road distance (D39), then apply the configurable restaurant radius (5 km default). Cache stable address-pair results for 24 hours and invalidate on endpoint, route-profile, or data-version changes (D40). Do not cache changing partner GPS pairs. Put routing behind an adapter and test boundary and unavailable-route cases. Geocoding/map rendering are separate provider choices.
 
 ### Q12. What belongs in a NestJS module?
 **Expected answer:** A cohesive business capability: controllers for transport concerns, services/use cases for business rules, DTOs for validated input and persistence code. Expose narrow public interfaces; avoid reaching into another module's private internals. Shared utilities should not become a dumping ground for domain logic.
@@ -70,7 +70,7 @@ Persist each transition with actor, timestamp and reason. Enforce transitions in
 ## 4. Security and operations
 
 ### Q16. How would you protect OTP authentication?
-**Expected answer:** Generate cryptographically secure random codes; store keyed hashes rather than plaintext; enforce the documented 10-minute validity and up to three sends per email/phone in 15 minutes; limit verification attempts; consume codes atomically; rate-limit and avoid account enumeration. Never log OTPs.
+**Expected answer:** Generate cryptographically secure random codes; store keyed hashes rather than plaintext; enforce the 10-minute validity, up to three sends per email in 15 minutes, and five incorrect attempts per issued email OTP (D43); consume codes atomically; rate-limit and avoid account enumeration. Never log OTPs.
 
 ### Q17. How would you deploy and roll back?
 **Expected answer:** CI runs checks and builds versioned images. The VPS runs frontend, backend and reverse proxy. Database ports stay private. Apply backward-compatible migrations, health-check the release and retain the previous known-good image. Application rollback does not automatically reverse a database migration; migration recovery must be designed separately. Keep off-host backups and test restore.

@@ -33,7 +33,7 @@
 
 ## 3. Authentication and authorization
 
-MVP direction: email OTP only. Phone OTP and account recovery are deferred beyond the MVP. Email codes expire after 10 minutes; up to 3 can be sent per email in 15 minutes. Use a documented verification-attempt limit when the authentication design is completed.
+MVP direction: email OTP only. Phone OTP and account recovery are deferred beyond the MVP. Email codes expire after 10 minutes; up to 3 can be sent per email in 15 minutes; invalidate a code after 5 incorrect attempts (D43).
 
 Controls:
 - Generate codes with a cryptographically secure random generator.

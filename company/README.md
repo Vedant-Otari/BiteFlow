@@ -13,7 +13,7 @@ This adapts the role, skill, and phase-playbook approach from `D:\Projects\ai_de
 
 ## Current handoff
 
-Initiation and Requirements are approved. The project is in Design. Continue with the Q# questions and M0 design artifacts listed in the tracker and [Milestone & Feature Delivery Plan](../docs/planning/milestone-feature-delivery-plan.md). UX and architecture work can overlap where their dependencies allow. No application source exists yet; implementation starts after the owner approves the Design baseline.
+Initiation and Requirements are approved. The owner answered the M0 questions Q8, Q12, Q14, Q15, and Q17 (D39-D43). Review the [M0 Design Proposal](../docs/design/m0-design-proposal.md) and approve or request revisions to the complete Design baseline. No application source exists yet; implementation starts after that approval.
 
 ## Roles
 

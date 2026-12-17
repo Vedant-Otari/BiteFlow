@@ -51,6 +51,7 @@ mindmap
       PostgreSQL and PostGIS
       Prisma
       REST and Socket.IO
+      OSRM with OSM road data
       Docker and CI/CD
 ~~~
 
@@ -96,7 +97,8 @@ flowchart TB
     end
     DB[(PostgreSQL + PostGIS)]
     ORM[Prisma]
-    MAPS[Maps / Routing provider]
+    MAPS[Geocoding / map display provider - undecided]
+    ROUTE[Self-hosted OSRM / OSM]
     MSG[Email / SMS provider]
     MEDIA[Cloudinary / media storage]
     Browser --> Web
@@ -114,6 +116,7 @@ flowchart TB
     OPS --> ORM
     ORM --> DB
     REST --> MAPS
+    REST --> ROUTE
     AUTH --> MSG
     REST --> MEDIA
 ~~~
@@ -181,11 +184,12 @@ This is a conceptual domain view, not a finalized Prisma schema. Exact cardinali
 
 - Restaurant and delivery-partner applications require admin approval.
 - MVP registration uses email OTP. Phone OTP and account recovery are deferred.
-- Serviceability uses a straight-line shortlist followed by estimated road routing and a configurable radius (5 km default); route results are cached with configurable expiry.
+- Serviceability uses a straight-line shortlist followed by self-hosted OSRM road routing and a configurable radius (5 km default). Cache stable address-pair results for 24 hours with endpoint/profile/data-version invalidation (D39, D40).
 - Restaurants have weekly hours, manual pause/close and a preparation estimate.
 - An unanswered restaurant order expires after 5 minutes and is cancelled/notified.
 - Customers can cancel before restaurant acceptance; after acceptance, cancellation is operations-only.
-- Delivery offers are sequential: one eligible partner at a time, 2-minute response window; manual assignment is the fallback. Partner location refreshes periodically while online; stale locations are excluded.
+- Delivery offers are sequential: one eligible partner at a time, 2-minute response window; manual assignment is the fallback. While online, partner location refreshes every 30 seconds; locations older than 120 seconds are excluded (D42).
+- D41 performance target: 100 concurrent active sessions, 10 order placements per minute for 15 minutes, and app-only p95 under 1 second.
 - MVP payment method is COD only; the partner confirms cash collection when marking Delivered.
 - Current fees: 10% restaurant commission, ₹20 delivery fee and ₹10 platform fee per customer order.
 - In-app notifications are in scope; online payments, ratings, coupons, advanced search and native mobile apps are deferred.

@@ -2,14 +2,14 @@
 
 **Author:** Vedant Otari
 **Version:** 1.0
-**Last updated:** 16 December 2026
-**Status:** Published — Initiation and Requirements baselined
+**Last updated:** 17 December 2026
+**Status:** Published — Requirements baselined; M0 Design proposal awaiting owner review
 
 This is the short status and planning note. Keep important choices visible so behavior is not invented during coding.
 
 ## Current stage
 
-**Initiation and Requirements complete.** Initiation was approved through the project overview baseline (D22). Requirements decisions Q1–Q7 and acceptance examples A1–A28 were approved by the owner on 15 December 2026. The Requirements baseline is published. The project is ready to enter Design; no application code exists yet.
+**Initiation and Requirements are complete; M0 design decisions are recorded and the design proposal awaits owner review.** Initiation was approved through the project overview baseline (D22). Requirements decisions Q1–Q7 and acceptance examples A1–A28 were approved by the owner on 15 December 2026. The Requirements baseline is published. The owner answered Q8, Q12, Q14, Q15, and Q17 on 17 December 2026 (D39–D43). Review the [M0 Design Proposal](design/m0-design-proposal.md) before approving the Design baseline. No application code exists.
 
 **Work started before the gate:** the technology stack and the engineering reference docs (security, interview prep, mind map, learning roadmap, AI guide) were drafted before requirements were agreed. The benefit is earlier learning and design thinking. The cost is that they repeat business rules and may need rework once the open questions are answered. Treat them as proposals until the design stage.
 
@@ -45,22 +45,27 @@ This is the short status and planning note. Keep important choices visible so be
 | D26 | A cart contains items from one restaurant only; there is no minimum order value. If an item is unavailable, checkout is blocked until the customer removes or replaces it. Prices are revalidated at checkout and any changed total is shown before order placement. |
 | D27 | Menu prices are treated as tax-inclusive for the MVP; no separate tax calculation or line is shown. This is a product-scope assumption, not a tax-compliance determination. |
 | D28 | Customer cancellation before restaurant acceptance is immediate; the restaurant and customer are notified. After acceptance, only operations may cancel. |
-| D29 | Serviceability uses a straight-line PostGIS shortlist followed by estimated road routing. Choose the routing provider during Design and cache results per address pair with a configurable expiry. |
+| D29 | Serviceability uses a straight-line PostGIS shortlist followed by estimated road routing; implementation is specified by D39-D40. |
 | D30 | For account/data deletion, remove or anonymize personal data when the request is processed and retain necessary order/financial records for 6 months after processing. |
 | D31 | Account recovery is out of MVP scope and may be reconsidered in a later phase. |
 | D32 | Restaurants may have multiple staff accounts; admin and operations use one combined role. |
-| D33 | MVP targets responsive web on current major desktop/mobile browsers, English, WCAG 2.2 AA, and Asia/Kolkata. Define a modest learning-project test-scale target during Design. |
+| D33 | MVP targets responsive web on current major desktop/mobile browsers, English, WCAG 2.2 AA, and Asia/Kolkata. Test scale is specified by D41. |
 | D34 | MVP service areas use each restaurant's configurable radius; city/service-zone entities are not included. |
-| D35 | Capture delivery-partner location on going online and refresh periodically while online. Exclude stale locations from nearest-first dispatch; set the refresh interval and freshness threshold during Design. |
+| D35 | Capture delivery-partner location on going online and refresh periodically while online. Exclude stale locations from nearest-first dispatch; timing is set by D42. |
 | D36 | Marking a COD order Delivered also confirms the partner collected the full customer amount. |
 | D37 | MVP authentication uses email OTP only. Phone OTP is deferred; reconsider it after provider and India DLT prerequisites are ready. |
 | D38 | Admin reporting is excluded from the MVP. Reconsider only through a later scope decision. |
+| D39 | Use self-hosted OSRM with OpenStreetMap road data for MVP estimated road-distance routing. This selects the routing engine, not a geocoding or map-display provider. |
+| D40 | Cache stable restaurant/customer address-pair route results for 24 hours; invalidate when endpoint coordinates, route profile, or dataset version changes. Do not persist route results for changing delivery-partner coordinates. |
+| D41 | Performance-test target: 100 concurrent active sessions; 10 order placements per minute for 15 minutes; p95 under 1 second for app endpoints excluding external-provider latency. Seed 100 restaurants, 5,000 menu items, 500 available partners, and 100,000 historical orders. |
+| D42 | While marked online, request delivery-partner location every 30 seconds; mark it stale after 120 seconds without a successful update and exclude the partner from new dispatch offers until refreshed. |
+| D43 | Allow at most 5 incorrect verification attempts per issued email OTP; invalidate the code after the fifth failure. |
 
 See [MVP Features](mvp-features.md), [Deferred Features](deferred-features.md), and [Technology Stack](technology-stack.md) for the scoped features and design-phase stack record. Record new decisions as D39 onward.
 
 ## Open questions
 
-These are questions only, not proposed answers. "Manual" or "out of scope for the MVP" are valid answers.
+The following M0 questions were answered by the owner on 17 December 2026. Their decisions are recorded above; they are no longer open.
 
 **Blocking the requirements gate:**
 
@@ -70,20 +75,20 @@ These are questions only, not proposed answers. "Manual" or "out of scope for th
 
 **Needed during design:**
 
-| # | Question | Why it matters |
+| # | Owner answer | Decision |
 |---|---|---|
-| Q8 | Which routing provider should implement the approved road-distance approach? | Compare cost, coverage, latency, and service limits during Design. |
-| Q12 | What concrete test-scale target should the learning project use? | Needed to make performance checks repeatable. |
-| Q14 | What configurable expiry should be used for cached address-pair routing results? | Balances cost, latency, and route freshness. |
-| Q15 | What periodic location refresh interval and staleness threshold should dispatch use? | Needed to implement nearest-first eligibility reliably. |
-| Q17 | How many incorrect sign-in OTP attempts are allowed before a code is invalidated or verification is temporarily blocked? | Authentication and abuse controls. |
+| Q8 | Self-hosted OSRM with OpenStreetMap road data; geocoding/map rendering remain separate choices. | D39 |
+| Q12 | 100 concurrent sessions; 10 order placements/minute for 15 minutes; app-only p95 under 1 second; seed 100 restaurants, 5,000 menu items, 500 available partners, and 100,000 historical orders. | D41 |
+| Q14 | 24-hour TTL for stable address-pair route results, with invalidation rules. | D40 |
+| Q15 | 30-second location refresh; stale after 120 seconds. | D42 |
+| Q17 | Five incorrect attempts per issued email OTP; then invalidate the code. | D43 |
 
-Q9 is resolved by D30; Q10 by D31; Q11 by D32; Q13 by D34; and Q16 by D36. Q8 and Q14 share the approved approach in D29; only provider and expiry values remain open. Q12 and Q15 have approved direction in D33 and D35; their numeric thresholds remain open for Design. Q17 remains open for the authentication design.
+Q8, Q12, Q14, Q15, and Q17 are resolved by D39–D43. Q9 is resolved by D30; Q10 by D31; Q11 by D32; Q13 by D34; and Q16 by D36. No M0 numeric/provider questions remain open; owner review of the complete design baseline is still required.
 
 ## Risks and dependencies
 
 - Undecided rules can cause rework. Keep values configurable where practical.
-- Maps provider affects design, cost, and availability. Online payments are outside the MVP.
+- Self-hosted OSRM makes BiteFlow responsible for road-data updates, routing-service availability, OSM attribution/licensing review, and coverage checks for representative Indian addresses. Online payments are outside the MVP.
 - Nationwide operations need test cases for different cities and addresses.
 - Role checks and order/payment consistency matter because the app handles account and transaction data.
 - SMS in India needs DLT registration of the sender ID and templates through the provider, usually by a registered business. Phone OTP is deferred beyond the MVP; the MVP uses email OTP.
@@ -107,7 +112,6 @@ Q9 is resolved by D30; Q10 by D31; Q11 by D32; Q13 by D34; and Q16 by D36. Q8 an
 
 ## Next steps
 
-1. Begin Design: resolve the remaining provider, routing-cache expiry, test-scale, partner-location timing, and sign-in OTP attempt values in Q8, Q12, Q14, Q15, and Q17. Produce the order state machine, data model/ERD, authorization matrix, API contracts, and concise architecture decision records.
-2. Finalize UI/UX wireframes for the customer, restaurant, delivery-partner, and admin journeys.
-3. Set up the development environment and CI, then build a walking skeleton: customer places a COD order, restaurant accepts, admin assigns a partner, and partner delivers.
-4. Add automated dispatch, timeouts, push notifications, and remaining journeys incrementally. Plan monitoring, support, and backups before release.
+1. Review [M0 Design Proposal](design/m0-design-proposal.md), including the proposed lifecycle, data, authorization, API, and module boundaries.
+2. Record any requested design revisions, then approve the M0 Design baseline.
+3. After approval, begin M1 environment setup and CI, then implement the walking skeleton in the owner-approved milestone plan.

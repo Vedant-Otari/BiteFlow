@@ -1,15 +1,15 @@
 # MVP Features
 
 **Author:** Vedant Otari  
-**Version:** 1.2<br>
-**Last updated:** 16 December 2026<br>
+**Version:** 1.3<br>
+**Last updated:** 17 December 2026<br>
 **Status:** Published
 
 This document lists the features planned for BiteFlow's first usable release. The product owner has confirmed this scope and the blocking MVP rules. Design-stage decisions remain tracked in [Project Tracker](project-tracker.md).
 
 ## Customer
 
-- Register and sign in using email OTP. Codes expire after 10 minutes; up to 3 can be sent per email in 15 minutes. Phone OTP and account recovery are deferred beyond the MVP (D31, D37).
+- Register and sign in using email OTP. Codes expire after 10 minutes; up to 3 can be sent per email in 15 minutes; the code is invalidated after 5 incorrect verification attempts (D15, D37, D43). Phone OTP and account recovery are deferred beyond the MVP (D31, D37).
 - Manage profile and delivery addresses.
 - Request account and associated data deletion.
 - Browse approved, available restaurants that serve the selected address.
@@ -47,8 +47,8 @@ This document lists the features planned for BiteFlow's first usable release. Th
 ## Shared behavior
 
 - Restrict each user to actions and records allowed for their role.
-- Determine serviceability with a straight-line PostGIS shortlist followed by estimated road routing, using a configurable radius with a 5 km default per restaurant. Cache route results per address pair with a configurable expiry (D29).
-- Capture delivery-partner location when they go online and refresh periodically. Stale locations are ineligible for nearest-first dispatch; Design will set the timing thresholds (D35).
+- Determine serviceability with a straight-line PostGIS shortlist followed by OSRM estimated road routing, using a configurable radius with a 5 km default per restaurant. Cache stable address-pair results for 24 hours, invalidating when endpoints, route profile, or data version changes (D29, D39, D40).
+- Capture delivery-partner location when they go online and refresh every 30 seconds. Mark it stale after 120 seconds without a successful update and exclude it from nearest-first dispatch until refreshed (D35, D42).
 - Marking a COD delivery complete confirms collection of the full customer amount (D36).
 - Keep one restaurant per cart; enforce no minimum order value.
 - Block checkout if a cart item becomes unavailable until the customer removes or replaces it. Revalidate prices at checkout and show any revised total before order placement.
